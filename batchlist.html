@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduManage - Batch Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="admindashboard.html" class="admin-sidebar-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;">
+          <h1 class="admin-sidebar-title">EduManage</h1>
+          <p class="admin-sidebar-subtitle">Admin Portal</p>
+        </a>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="admindashboard.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-nav-item" href="studentlist.html">
+          <span class="material-symbols-outlined">group</span>
+          <span>Students</span>
+        </a>
+        <a class="admin-nav-item active" href="batchlist.html">
+          <span class="material-symbols-outlined">layers</span>
+          <span>Batches</span>
+        </a>
+        <a class="admin-nav-item" href="attendance.html">
+          <span class="material-symbols-outlined">calendar_check</span>
+          <span>Attendance</span>
+        </a>
+        <a class="admin-nav-item" href="dewfeelist.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span>Fees</span>
+        </a>
+        <a class="admin-nav-item" href="exam.html">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span>Exams</span>
+        </a>
+        <a class="admin-nav-item" href="teacherlist.html">
+          <span class="material-symbols-outlined">badge</span>
+          <span>Teachers</span>
+        </a>
+        <a class="admin-nav-item" href="notice.html">
+          <span class="material-symbols-outlined">notifications</span>
+          <span>Notices</span>
+        </a>
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+        <a class="admin-nav-item" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    <div class="admin-mobile-overlay" id="adminMobileOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-mobile-menu-btn" type="button" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2>Batches</h2>
+          <div class="admin-search">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Search batches..."/>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <button class="admin-notification-btn" type="button">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="admin-notification-dot"></span>
+          </button>
+          <div class="admin-header-divider"></div>
+          <div class="admin-user">
+            <div class="admin-user-info">
+              <p class="admin-user-name">Alex Johnson</p>
+              <p class="admin-user-role">Super Admin</p>
+            </div>
+            <div class="admin-avatar">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlGKyR8WkT_DncK7VO9sniAuPAHYES4EFMW96Jc1EzQcaicIgoUCmnjRQvVWUizpSKtN6bIAbCrk19FLDtiDKf5b89dG8354iIELn7gQM536Ed18FaycsZrmvqtzbgOX96_tizpvPeAf6SuyxiwjBj1MJCdyogexCGuGLDd3aU0xnPvfgFfu4bEcG-Vz41vNpk2euQ4F0JMMW0s5NWbrNKWm-N2TsHMrF0fa_T0YhLU-Mf0aJ9iKH3PY3kcH8DyX4tYShleUczAjI" alt="User profile avatar"/>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="admin-content">
+      <div class="batch-list-content">
+        <div class="batch-list-inner">
+          <div class="batch-list-title-row">
+            <div>
+              <h1 class="batch-list-title">Batch Management</h1>
+              <p class="batch-list-subtitle">Overview and control of your batches.</p>
+            </div>
+            <a href="addBatch.html" class="batch-list-btn-create" style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+              <span class="material-symbols-outlined">add</span>
+              Create New Batch
+            </a>
+          </div>
+          <div class="batch-list-tabs no-scrollbar" id="batchListTabs">
+            <button class="batch-list-tab" type="button">
+              <span>All Batches</span>
+              <span class="batch-list-tab-badge">12</span>
+            </button>
+            <button class="batch-list-tabs-filter-toggle" type="button" aria-label="Show filters" id="batchListTabsFilterToggle">
+              <span class="material-symbols-outlined">filter_list</span>
+            </button>
+            <div class="batch-list-tabs-extra" id="batchListTabsExtra">
+              <button class="batch-list-tab inactive" type="button">Active</button>
+              <button class="batch-list-tab inactive" type="button">Pending</button>
+              <button class="batch-list-tab inactive" type="button">Archived</button>
+            </div>
+          </div>
+          <div class="batch-list-table-card">
+            <div class="batch-list-table-wrapper" id="batchTableWrapper">
+              <table class="batch-list-table" id="batchTable">
+                <thead>
+                  <tr>
+                    <th class="batch-col-name">Batch Name</th>
+                    <th class="batch-col-subject">Subject</th>
+                    <th class="batch-col-teacher">Teacher</th>
+                    <th class="batch-col-days">Days</th>
+                    <th class="batch-col-time">Time</th>
+                    <th class="batch-col-count">Student Count</th>
+                    <th class="batch-col-status">Status</th>
+                    <th class="batch-col-actions"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="batch-col-name"><strong>Morning Alpha</strong></td>
+                    <td class="batch-col-subject">Mathematics</td>
+                    <td class="batch-col-teacher"><span>Dr. Sarah Smith</span></td>
+                    <td class="batch-col-days">Mon, Wed, Fri</td>
+                    <td class="batch-col-time">08:00 AM</td>
+                    <td class="batch-col-count">
+                      <div class="batch-list-student-count">
+                        <span><strong>25</strong></span>
+                        <span class="text-muted">/ 30</span>
+                      </div>
+                    </td>
+                    <td class="batch-col-status"><span class="batch-list-status-active">Active</span></td>
+                    <td class="batch-col-actions" style="text-align: right;">
+                      <a href="addBatch.html" class="batch-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                      <button class="batch-list-action-btn batch-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                      <button class="batch-list-action-btn delete" type="button" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="batch-col-name"><strong>Evening Beta</strong></td>
+                    <td class="batch-col-subject">Physics</td>
+                    <td class="batch-col-teacher"><span>Prof. John Doe</span></td>
+                    <td class="batch-col-days">Tue, Thu</td>
+                    <td class="batch-col-time">04:00 PM</td>
+                    <td class="batch-col-count">
+                      <div class="batch-list-student-count">
+                        <span><strong>18</strong></span>
+                        <span class="text-muted">/ 20</span>
+                      </div>
+                    </td>
+                    <td class="batch-col-status"><span class="batch-list-status-active">Active</span></td>
+                    <td class="batch-col-actions" style="text-align: right;">
+                      <a href="addBatch.html" class="batch-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                      <button class="batch-list-action-btn batch-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                      <button class="batch-list-action-btn delete" type="button" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="batch-col-name"><strong>Weekend Gamma</strong></td>
+                    <td class="batch-col-subject">Chemistry</td>
+                    <td class="batch-col-teacher"><span>Ms. Emily White</span></td>
+                    <td class="batch-col-days">Sat, Sun</td>
+                    <td class="batch-col-time">10:00 AM</td>
+                    <td class="batch-col-count">
+                      <div class="batch-list-student-count">
+                        <span><strong>30</strong></span>
+                        <span class="text-muted">/ 30</span>
+                      </div>
+                    </td>
+                    <td class="batch-col-status"><span class="batch-list-status-full">Full</span></td>
+                    <td class="batch-col-actions" style="text-align: right;">
+                      <a href="addBatch.html" class="batch-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                      <button class="batch-list-action-btn batch-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                      <button class="batch-list-action-btn delete" type="button" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="batch-col-name"><strong>Advanced Delta</strong></td>
+                    <td class="batch-col-subject">Biology</td>
+                    <td class="batch-col-teacher"><span>Mr. Robert Brown</span></td>
+                    <td class="batch-col-days">Mon, Thu</td>
+                    <td class="batch-col-time">02:00 PM</td>
+                    <td class="batch-col-count">
+                      <div class="batch-list-student-count">
+                        <span><strong>12</strong></span>
+                        <span class="text-muted">/ 25</span>
+                      </div>
+                    </td>
+                    <td class="batch-col-status"><span class="batch-list-status-pending">Pending</span></td>
+                    <td class="batch-col-actions" style="text-align: right;">
+                      <a href="addBatch.html" class="batch-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                      <button class="batch-list-action-btn batch-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                      <button class="batch-list-action-btn delete" type="button" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="batch-col-name"><strong>Late Night Epsilon</strong></td>
+                    <td class="batch-col-subject">Economics</td>
+                    <td class="batch-col-teacher"><span>Dr. Alice Miller</span></td>
+                    <td class="batch-col-days">Wed, Fri</td>
+                    <td class="batch-col-time">07:00 PM</td>
+                    <td class="batch-col-count">
+                      <div class="batch-list-student-count">
+                        <span><strong>0</strong></span>
+                        <span class="text-muted">/ 15</span>
+                      </div>
+                    </td>
+                    <td class="batch-col-status"><span class="batch-list-status-upcoming">Upcoming</span></td>
+                    <td class="batch-col-actions" style="text-align: right;">
+                      <a href="addBatch.html" class="batch-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                      <button class="batch-list-action-btn batch-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                      <button class="batch-list-action-btn delete" type="button" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="batch-list-pagination">
+              <p class="batch-list-pagination-info">Showing <span class="highlight">1 to 5</span> of <span class="highlight">12</span> batches</p>
+              <div class="batch-list-pagination-btns">
+                <button type="button" disabled>Previous</button>
+                <button type="button">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <footer class="add-student-footer">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

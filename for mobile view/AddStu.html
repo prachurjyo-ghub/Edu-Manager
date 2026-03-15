@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0052cc",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen pb-24">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-white dark:bg-slate-800 border-b border-primary/10 px-4 py-4 flex items-center shadow-sm">
+<button class="p-2 -ml-2 text-primary">
+<span class="material-icons">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold ml-2">Add New Student</h1>
+</header>
+<main class="max-w-md mx-auto p-4 space-y-6">
+<!-- Profile Picture Section -->
+<div class="flex flex-col items-center py-4">
+<div class="relative">
+<div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center border-2 border-dashed border-primary/30">
+<span class="material-icons text-4xl text-primary/40">person_add</span>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-lg">
+<span class="material-icons text-sm">photo_camera</span>
+</button>
+</div>
+<p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Upload Student Photo</p>
+</div>
+<!-- Personal Information Section -->
+<section class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-primary/5">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-icons text-primary">person</span>
+<h2 class="font-bold text-lg">Personal Information</h2>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Full Name</label>
+<input class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Enter student's full name" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Date of Birth</label>
+<input class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary" type="date"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Gender</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 rounded-lg border border-primary bg-primary/5 text-primary font-medium">Male</button>
+<button class="flex-1 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">Female</button>
+<button class="flex-1 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">Other</button>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Home Address</label>
+<textarea class="w-full p-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Enter residence address" rows="3"></textarea>
+</div>
+</div>
+</section>
+<!-- Academic Information Section -->
+<section class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-primary/5">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-icons text-primary">school</span>
+<h2 class="font-bold text-lg">Academic Details</h2>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Student ID / Enrollment No.</label>
+<input class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="e.g. STU-2023-001" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Grade/Level</label>
+<select class="h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary">
+<option>Select Grade</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Section</label>
+<select class="h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary">
+<option>Select Section</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Academic Year</label>
+<select class="h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary">
+<option>2023-2024</option>
+<option>2024-2025</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Account Credentials Section -->
+<section class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-primary/5">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-icons text-primary">account_circle</span>
+<h2 class="font-bold text-lg">Account Access</h2>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Email Address</label>
+<input class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="student@academy.com" type="email"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-300">Password</label>
+<div class="relative">
+<input class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-3 text-slate-400">
+<span class="material-icons">visibility_off</span>
+</button>
+</div>
+<p class="text-[10px] text-slate-500 mt-1 italic">Student can change this after first login.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Actions -->
+<div class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-800 border-t border-primary/10 p-4 flex gap-3 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+<button class="flex-1 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-semibold active:bg-slate-100">
+            Cancel
+        </button>
+<button class="flex-[2] py-3 px-4 rounded-xl bg-primary text-white font-semibold shadow-md shadow-primary/20 active:scale-95 transition-transform">
+            Save Student Profile
+        </button>
+</div>
+</body></html>

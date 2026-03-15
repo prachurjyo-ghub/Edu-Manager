@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student List - Mobile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0052cc",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Header -->
+<header class="sticky top-0 z-10 flex items-center justify-between bg-white dark:bg-slate-900 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<button class="p-2 -ml-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined block text-slate-600 dark:text-slate-400">menu</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight text-primary">EduTrack</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined block">notifications</span>
+</button>
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center overflow-hidden border border-slate-300 dark:border-slate-600">
+<span class="material-symbols-outlined text-slate-500">person</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 pb-24">
+<!-- Hero / Title Area -->
+<div class="px-4 pt-6 pb-2">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-2xl font-bold">Students</h2>
+<button class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg font-semibold shadow-sm hover:bg-primary/90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Add Student</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" placeholder="Search by name, ID or batch..." type="text"/>
+</div>
+</div>
+<!-- Horizontal Filters -->
+<div class="flex gap-2 p-4 overflow-x-auto no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-white px-4 text-sm font-medium">
+                    All Students
+                </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    Active
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    Batch 2024
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    Graduated
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<!-- Student Cards List -->
+<div class="px-4 space-y-3">
+<!-- Card 1 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+<div class="size-14 rounded-lg bg-primary/10 flex items-center justify-center overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX3O0YZDvgkt8VPGKnD72Ox5964jzdMHZguGsKEeedAQ-Y-nG4KHfnZtohyCRzVF2jvttPv_MHNtEae_9e_IYW_82eKAe1nwh8ORG0zY7hyfxl3IUXwFQU8RwZlmRSAXF38fTiEzIKi7qnh512pvwD7SYnUj2SO63BnYGzcPl0Fc4E1zDcLlr3sheYFCLLtgcFMaNL9Wr0YWzWDWzPBH2YBKDhbRn8CgJni38o8yI6-NGMboEfePKtYyN-Ak0xVNfOXI8_zAiXir0"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 truncate">Alice Johnson</h3>
+<span class="inline-flex items-center rounded-md bg-emerald-50 dark:bg-emerald-900/30 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-600/20">Active</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ID: STU-2024-001</p>
+<p class="text-xs font-semibold text-primary mt-1">Batch 2024 • Computer Science</p>
+</div>
+<button class="p-1 text-slate-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Card 2 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+<div class="size-14 rounded-lg bg-primary/10 flex items-center justify-center overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a male student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt7gOMNeELLGKSg4DeXQ62iZEZL5TC36o5EQeLomB7J0p78LpL_IZDK-h6rg-VqV84xaD9hLiSMdFtJDE39m6kNKactPW7qswUiID9GqHMSglf69UzYE3aOmJp_afvcSub-nRFbnKs3QHgB7_WX7Xu5K8TO0Ywj_1V6zpkXxci1VM1kZqN3WZgajcoIYu-_Q7WW-7N5t-Nkjwd50LH-mGE8hsWutFQTNvijpJ3qU1w70pp816tbanhTPSF5135kIpTu06iWI111Yo"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 truncate">David Miller</h3>
+<span class="inline-flex items-center rounded-md bg-emerald-50 dark:bg-emerald-900/30 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-600/20">Active</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ID: STU-2024-042</p>
+<p class="text-xs font-semibold text-primary mt-1">Batch 2024 • Mechanical Eng.</p>
+</div>
+<button class="p-1 text-slate-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Card 3 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 opacity-80">
+<div class="size-14 rounded-lg bg-primary/10 flex items-center justify-center overflow-hidden flex-shrink-0 grayscale">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female student profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt2vCXXqLGdaFa9Hlk4pbDmDAa_AT9L7dB7N3gO3kzbsY-iWJa8CWfh8n-jwhCimG4t4F1JLahHJCvxOP2gHIPImqHEAmRqufN8cmagYWGuBXknuw1-W7wUnuUIo7pLXmmqYngzPkclMrMSR7GP430YL_CU_tMZD8ZstHZbPEAOMxoHQ10F-_eeh8rtfRRxVwzrau0KcOqHMYu05p0cARy8FErcMg96-pHfMOfWYMrZSz4EeL9rV0Awo0P0XsMv0LNV47i8h7o8t0"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 truncate text-slate-500">Sarah Williams</h3>
+<span class="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-900/30 px-2 py-1 text-xs font-medium text-amber-700 dark:text-amber-400 ring-1 ring-inset ring-amber-600/20">On Leave</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ID: STU-2023-118</p>
+<p class="text-xs font-semibold text-primary mt-1">Batch 2023 • Business Admin</p>
+</div>
+<button class="p-1 text-slate-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Card 4 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+<div class="size-14 rounded-lg bg-primary/10 flex items-center justify-center overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a male student smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcFbT832EIY1u2oOTLzhydgPStZY7_dYXVEdk-Pnl0qxRRwfbVNauA3ePZASpX752axVlYco6NIDNAy6Saul1phiSyEFMTph9APD2pzE8EZz0BtomBhxDursNlXTgMwRqJXpIAtdJvplUfLnmbUsio-Mpkc_95p--RXQ2P_qQ58hWFlai0vFKavJ88zH2tHs02BYyWmeUqXlSzkRouDyMSbejUjU565rpiUPh74PiCx_MuuOoJk8uu-rbJg0OmybtmfTnLRXyXzkQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 truncate">James Chen</h3>
+<span class="inline-flex items-center rounded-md bg-emerald-50 dark:bg-emerald-900/30 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-600/20">Active</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ID: STU-2024-089</p>
+<p class="text-xs font-semibold text-primary mt-1">Batch 2024 • Mathematics</p>
+</div>
+<button class="p-1 text-slate-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Card 5 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+<div class="size-14 rounded-lg bg-primary/10 flex items-center justify-center overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female student in library" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4GHLOD7y1CXG_QG5bO18VQdc6jJOLHOP_9_WLqs6Gl5Fq-Fn8-8irhb7TvEsCDUyZvZ_7fcnpfprnF8mRJls8hhBAbNpasWZyDENiTrMmAB9DMqOLb9T9Bb7IaAPCbfB0Izf2ukhGY0sxYSKMqNW0V9IE5w1MVBVTS83CLxSB_RRFq-mvoyHOFRKUBif6P1cC3pPPPzeHj2WaqUuSIpdonlrzfULYO7uhMAk-FL5BlHrsYw_pnhPL7Kkg4T4EdyfalhU23zyvP80"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 truncate">Emily Davis</h3>
+<span class="inline-flex items-center rounded-md bg-emerald-50 dark:bg-emerald-900/30 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-600/20">Active</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ID: STU-2024-152</p>
+<p class="text-xs font-semibold text-primary mt-1">Batch 2024 • Architecture</p>
+</div>
+<button class="p-1 text-slate-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Load More -->
+<div class="p-6 text-center">
+<button class="text-primary font-semibold text-sm hover:underline">View 15 more students</button>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-2 flex items-center justify-between z-20">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold">Students</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">book</span>
+<span class="text-[10px] font-medium">Courses</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-medium">Schedule</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</a>
+</nav>
+</div>
+</body></html>

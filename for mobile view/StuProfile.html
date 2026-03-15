@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0052cc",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Student Profile</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<button class="text-slate-900 dark:text-slate-100 p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Student Profile</h1>
+<button class="text-slate-900 dark:text-slate-100 p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-24">
+<!-- Profile Header Card -->
+<section class="p-4">
+<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 flex flex-col items-center">
+<div class="relative">
+<div class="size-24 rounded-full border-4 border-primary/20 p-1 mb-4">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="Portrait of a teenage student with glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBH7SJP0tvMrwak2-KLMfXuCVB21Z-eNdprehZ4UYaQJv6UCeIMc8XJSeCb6ObtoRUFltweOpR8uWZyQ0uL2c30fJwzAbjvCVQvIP2MVEEIljFU_8xSnI8YVIcIOV4HrXBJHhukMQYctcEi9UoKRPMpyj4s1BCxkmO69Lroq6AXGbhRaYMEbNuvwtvHbMJ8_AQFkZ7aBXYeFYd7Yf-RTJnnFSkn4tQTarqphHCRIyvnc9Ju4iTUhkB8J5df8JvrX1voCV6_M3QTEFw');"></div>
+</div>
+<div class="absolute bottom-4 right-0 bg-primary text-white size-8 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-800">
+<span class="material-symbols-outlined text-sm">edit</span>
+</div>
+</div>
+<h2 class="text-xl font-bold">Alex Johnson</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Grade 11-B • Roll No: 42</p>
+<div class="grid grid-cols-3 gap-3 w-full border-t border-slate-100 dark:border-slate-700 pt-4">
+<div class="flex flex-col items-center">
+<span class="text-primary font-bold text-lg">95%</span>
+<span class="text-xs text-slate-500 uppercase tracking-wider">Attendance</span>
+</div>
+<div class="flex flex-col items-center border-x border-slate-100 dark:border-slate-700">
+<span class="text-primary font-bold text-lg">A+</span>
+<span class="text-xs text-slate-500 uppercase tracking-wider">Avg Grade</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-primary font-bold text-lg">12</span>
+<span class="text-xs text-slate-500 uppercase tracking-wider">Awards</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Tabs Navigation -->
+<section class="sticky top-[65px] z-40 bg-background-light dark:bg-background-dark px-4">
+<div class="flex border-b border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar">
+<a class="flex-shrink-0 px-4 py-3 text-primary border-b-2 border-primary font-semibold text-sm" href="#">Overview</a>
+<a class="flex-shrink-0 px-4 py-3 text-slate-500 dark:text-slate-400 font-medium text-sm" href="#">Attendance</a>
+<a class="flex-shrink-0 px-4 py-3 text-slate-500 dark:text-slate-400 font-medium text-sm" href="#">Fees</a>
+<a class="flex-shrink-0 px-4 py-3 text-slate-500 dark:text-slate-400 font-medium text-sm" href="#">Results</a>
+</div>
+</section>
+<!-- Content Area: Overview -->
+<section class="p-4 space-y-4">
+<!-- Academic Progress Card -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+<h3 class="font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                    Academic Progress
+                </h3>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span>Mathematics</span>
+<span class="font-semibold">92%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 92%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span>Physics</span>
+<span class="font-semibold">88%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 88%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Notifications -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+<h3 class="font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">notifications</span>
+                    Recent Updates
+                </h3>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="size-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold">Tuition Fee Paid</p>
+<p class="text-xs text-slate-500">Receipt #4592 - 2 hours ago</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="size-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">school</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold">New Assignment Posted</p>
+<p class="text-xs text-slate-500">Advanced Calculus - Yesterday</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Parent Details Card -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+<h3 class="font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">family_restroom</span>
+                    Contact Information
+                </h3>
+<div class="grid grid-cols-1 gap-3">
+<div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-900/50 rounded-lg">
+<span class="material-symbols-outlined text-slate-400">mail</span>
+<div>
+<p class="text-[10px] uppercase text-slate-500 font-bold">Primary Email</p>
+<p class="text-sm">alex.j@school.edu</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-900/50 rounded-lg">
+<span class="material-symbols-outlined text-slate-400">call</span>
+<div>
+<p class="text-[10px] uppercase text-slate-500 font-bold">Emergency Contact</p>
+<p class="text-sm">+1 (555) 0123-4567</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 py-2 z-50">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 px-2 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 px-2 py-1" href="#">
+<span class="material-symbols-outlined">book</span>
+<span class="text-[10px] font-medium">Academic</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 px-2 py-1" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-medium">Messages</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary px-2 py-1 bg-primary/10 rounded-xl" href="#">
+<span class="material-symbols-outlined fill-[1]">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

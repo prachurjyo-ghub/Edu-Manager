@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduManage - Student Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="admindashboard.html" class="admin-sidebar-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;">
+          <h1 class="admin-sidebar-title">EduManage</h1>
+          <p class="admin-sidebar-subtitle">Admin Portal</p>
+        </a>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="admindashboard.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-nav-item active" href="studentlist.html">
+          <span class="material-symbols-outlined">group</span>
+          <span>Students</span>
+        </a>
+        <a class="admin-nav-item" href="batchlist.html">
+          <span class="material-symbols-outlined">layers</span>
+          <span>Batches</span>
+        </a>
+        <a class="admin-nav-item" href="attendance.html">
+          <span class="material-symbols-outlined">calendar_check</span>
+          <span>Attendance</span>
+        </a>
+        <a class="admin-nav-item" href="dewfeelist.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span>Fees</span>
+        </a>
+        <a class="admin-nav-item" href="exam.html">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span>Exams</span>
+        </a>
+        <a class="admin-nav-item" href="teacherlist.html">
+          <span class="material-symbols-outlined">badge</span>
+          <span>Teachers</span>
+        </a>
+        <a class="admin-nav-item" href="notice.html">
+          <span class="material-symbols-outlined">notifications</span>
+          <span>Notices</span>
+        </a>
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+        <a class="admin-nav-item" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    <div class="admin-mobile-overlay" id="adminMobileOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-mobile-menu-btn" type="button" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2>Students</h2>
+          <div class="admin-search">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Search students, batches..."/>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <button class="admin-notification-btn" type="button">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="admin-notification-dot"></span>
+          </button>
+          <div class="admin-header-divider"></div>
+          <div class="admin-user">
+            <div class="admin-user-info">
+              <p class="admin-user-name">Alex Johnson</p>
+              <p class="admin-user-role">Super Admin</p>
+            </div>
+            <div class="admin-avatar">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT3L581UqQ0VfUmOZTYyoIopI8MumhZrNW6sZP46q2beOy2xdAMR-dLDfyTjBsdgr765xAsicgLLl5POX9wEkTmE2NIC944_gaQffaKrOSKrlpdgk1eGFsKQaNh9G3q8CmvAT99HZeaq46To6ctAz1gxFLnp0hzaLvggwdrvxsizbzlIeHHeu4j8g-mEg8WsYMIDOeb0gi3vYpC7Cwx6VxeSDFBdlCiimHfBGKeH-7geM9e9FigGbySu2-mAAWlWRYS451dnQ10zw" alt="User profile avatar"/>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="admin-content">
+    <div class="student-list-main">
+      <div class="student-list-content">
+        <div class="student-list-title-row">
+          <div>
+            <h1 class="student-list-title">Students</h1>
+            <p class="student-list-subtitle">Manage all student records and enrollments</p>
+          </div>
+          <div class="student-list-title-btns">
+            <a href="addStudent.html" class="student-list-btn-add" style="text-decoration: none;">
+              <span class="material-symbols-outlined">add</span>
+              Add Student
+            </a>
+            <button class="student-list-btn-export" type="button">
+              <span class="material-symbols-outlined">download</span>
+              Export
+            </button>
+          </div>
+        </div>
+        <div class="student-list-card">
+          <div class="student-list-filters">
+            <label class="student-list-search-box">
+              <div class="search-inner">
+                <span class="material-symbols-outlined">search</span>
+                <input type="text" placeholder="Search students by name, ID or phone..." value=""/>
+              </div>
+            </label>
+            <button class="student-list-filter-toggle" type="button" aria-label="Show filters" id="studentListFilterToggle">
+              <span class="material-symbols-outlined">filter_list</span>
+              <span>Filters</span>
+            </button>
+            <div class="student-list-filter-btns no-scrollbar" id="studentListFilterBtns">
+              <button class="student-list-filter-btn" type="button">
+                <span class="material-symbols-outlined">calendar_today</span>
+                <span>Batch</span>
+                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+              </button>
+              <button class="student-list-filter-btn" type="button">
+                <span class="material-symbols-outlined">check_circle</span>
+                <span>Status</span>
+                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+              </button>
+              <button class="student-list-filter-btn" type="button">
+                <span class="material-symbols-outlined">class</span>
+                <span>Class</span>
+                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+              </button>
+            </div>
+          </div>
+          <div class="student-list-table-wrapper" id="studentTableWrapper">
+            <table class="student-list-table" id="studentTable">
+              <thead>
+                <tr>
+                  <th class="student-col-id">Student ID</th>
+                  <th class="student-col-name">Name</th>
+                  <th class="student-col-phone">Phone</th>
+                  <th class="student-col-batch">Batch</th>
+                  <th class="student-col-fee">Monthly Fee</th>
+                  <th class="student-col-status" style="text-align: center;">Status</th>
+                  <th class="student-col-actions" style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="student-col-id">#STU001</td>
+                  <td class="student-col-name">
+                    <a href="studentPortal.html" class="student-list-student-cell" style="text-decoration: none; color: inherit;">Alex Johnson</a>
+                  </td>
+                  <td class="student-col-phone">+1 234 567 890</td>
+                  <td class="student-col-batch">2023-B</td>
+                  <td class="student-col-fee">$200.00</td>
+                  <td class="student-col-status" style="text-align: center;"><span class="student-list-status-active">Active</span></td>
+                  <td class="student-col-actions" style="text-align: right;">
+                    <a href="addStudent.html" class="student-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                    <button class="student-list-action-btn student-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                    <button class="student-list-action-btn delete" type="button" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="student-col-id">#STU002</td>
+                  <td class="student-col-name">
+                    <a href="studentPortal.html" class="student-list-student-cell" style="text-decoration: none; color: inherit;">Maria Garcia</a>
+                  </td>
+                  <td class="student-col-phone">+1 234 567 891</td>
+                  <td class="student-col-batch">2023-A</td>
+                  <td class="student-col-fee">$220.00</td>
+                  <td class="student-col-status" style="text-align: center;"><span class="student-list-status-pending">Pending</span></td>
+                  <td class="student-col-actions" style="text-align: right;">
+                    <a href="addStudent.html" class="student-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                    <button class="student-list-action-btn student-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                    <button class="student-list-action-btn delete" type="button" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="student-col-id">#STU003</td>
+                  <td class="student-col-name">
+                    <a href="studentPortal.html" class="student-list-student-cell" style="text-decoration: none; color: inherit;">James Smith</a>
+                  </td>
+                  <td class="student-col-phone">+1 234 567 892</td>
+                  <td class="student-col-batch">2023-B</td>
+                  <td class="student-col-fee">$200.00</td>
+                  <td class="student-col-status" style="text-align: center;"><span class="student-list-status-active">Active</span></td>
+                  <td class="student-col-actions" style="text-align: right;">
+                    <a href="addStudent.html" class="student-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                    <button class="student-list-action-btn student-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                    <button class="student-list-action-btn delete" type="button" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="student-col-id">#STU004</td>
+                  <td class="student-col-name">
+                    <a href="studentPortal.html" class="student-list-student-cell" style="text-decoration: none; color: inherit;">Lily Chen</a>
+                  </td>
+                  <td class="student-col-phone">+1 234 567 893</td>
+                  <td class="student-col-batch">2024-A</td>
+                  <td class="student-col-fee">$250.00</td>
+                  <td class="student-col-status" style="text-align: center;"><span class="student-list-status-inactive">Inactive</span></td>
+                  <td class="student-col-actions" style="text-align: right;">
+                    <a href="addStudent.html" class="student-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                    <button class="student-list-action-btn student-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                    <button class="student-list-action-btn delete" type="button" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="student-list-pagination">
+            <p class="student-list-pagination-info">Showing 1 to 4 of 24 students</p>
+            <div class="student-list-pagination-btns">
+              <button type="button" disabled><span class="material-symbols-outlined">chevron_left</span></button>
+              <button class="page-num active" type="button">1</button>
+              <button class="page-num" type="button">2</button>
+              <button class="page-num" type="button">3</button>
+              <button type="button"><span class="material-symbols-outlined">chevron_right</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <footer class="add-student-footer">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

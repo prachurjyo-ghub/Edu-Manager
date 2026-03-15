@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Profile - EduManage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="student-portal-page">
+  <div class="student-portal-layout">
+    <header class="student-portal-header">
+      <div class="student-portal-header-left">
+        <a href="studentlist.html" style="text-decoration: none; color: var(--primary); font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.25rem;">
+          <span class="material-symbols-outlined" style="font-size: 1.25rem;">arrow_back</span>
+          Back to Students
+        </a>
+        <a href="admindashboard.html" class="student-portal-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;"><h2>EduManage</h2></a>
+      </div>
+      <div class="student-portal-header-right">
+        <button class="student-portal-icon-btn" type="button">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <button class="student-portal-icon-btn" type="button">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+        <div class="student-portal-avatar">AJ</div>
+      </div>
+    </header>
+    <main class="student-portal-main">
+      <div class="student-portal-content">
+        <div class="student-portal-profile-card">
+          <div class="student-portal-profile-inner">
+            <div class="student-portal-avatar-wrapper">
+              <div class="student-portal-avatar-lg">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBolgZy3QMsq-eeaBv1Gyp0GkV6y1yN0X_MAa_mpXG3bPLneSXA4N6d9ohqrRha0j98kuKbyPKOhjB03JsbSm-LtmHiLWcKQEvYzmn-ZI6VXPe9PcrXXh3BzG4jKb1G7vehWIYgcrmrwPercQOpzN2m4OaQN8JXJrUpjofXsDcInogEKVxI5OfSSEKRyegKF5ZpfyAqdxHEjZLhpyxnQhCtfTevo0Nw5x3PKzlX8NLn2YyKGTGoU61zPsu8XWnmEVw9glOJ5HbjSXg" alt="Close up portrait of a male student"/>
+              </div>
+              <button class="student-portal-avatar-edit" type="button">
+                <span class="material-symbols-outlined">edit</span>
+              </button>
+            </div>
+            <div class="student-portal-profile-info">
+              <div class="student-portal-name-row">
+                <h1 class="student-portal-name">Alex Johnson</h1>
+                <span class="student-portal-badge">Active</span>
+              </div>
+              <p class="student-portal-meta">Computer Science Engineering • Batch 2024-B</p>
+              <div class="student-portal-stats-grid">
+                <div class="student-portal-stat-box">
+                  <p class="student-portal-stat-label">Student ID</p>
+                  <p class="student-portal-stat-value">STU98452</p>
+                </div>
+                <div class="student-portal-stat-box">
+                  <p class="student-portal-stat-label">Current CGPA</p>
+                  <p class="student-portal-stat-value primary">3.88</p>
+                </div>
+                <div class="student-portal-stat-box">
+                  <p class="student-portal-stat-label">Attendance</p>
+                  <p class="student-portal-stat-value">94%</p>
+                </div>
+                <div class="student-portal-stat-box">
+                  <p class="student-portal-stat-label">Semester</p>
+                  <p class="student-portal-stat-value">6th Sem</p>
+                </div>
+              </div>
+            </div>
+            <div class="student-portal-profile-actions">
+              <button class="student-portal-btn-primary" type="button">
+                <span class="material-symbols-outlined">download</span>
+                ID Card
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="student-portal-tabs">
+          <nav>
+            <a class="student-portal-tab" href="#">Overview</a>
+            <a class="student-portal-tab inactive" href="#">Attendance</a>
+            <a class="student-portal-tab inactive" href="#">Fees &amp; Finance</a>
+            <a class="student-portal-tab inactive" href="#">Results</a>
+            <a class="student-portal-tab inactive" href="#">Certificates</a>
+          </nav>
+        </div>
+        <div class="student-portal-grid">
+          <div class="student-portal-left">
+            <div class="student-portal-card">
+              <div class="student-portal-card-header">
+                <h3>Academic Performance</h3>
+                <a class="student-portal-card-link" href="#">View All Terms</a>
+              </div>
+              <div class="student-portal-gpa-section">
+                <div class="student-portal-gpa-circle">
+                  <svg class="student-portal-gpa-svg" viewBox="0 0 36 36">
+                    <path class="student-portal-gpa-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <path class="student-portal-gpa-fill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="88, 100" stroke-linecap="round" stroke-width="3"/>
+                  </svg>
+                  <div class="student-portal-gpa-value">
+                    <span class="num">3.8</span>
+                    <span class="label">Current GPA</span>
+                  </div>
+                </div>
+                <div class="student-portal-progress-list">
+                  <div>
+                    <div class="student-portal-progress-item">
+                      <span>Theory Subjects</span>
+                      <span class="font-bold">A+ (92%)</span>
+                    </div>
+                    <div class="student-portal-progress-bar">
+                      <div class="student-portal-progress-fill" style="width: 92%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="student-portal-progress-item">
+                      <span>Practical Labs</span>
+                      <span class="font-bold">A (88%)</span>
+                    </div>
+                    <div class="student-portal-progress-bar">
+                      <div class="student-portal-progress-fill" style="width: 88%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="student-portal-progress-item">
+                      <span>Project Work</span>
+                      <span class="font-bold">A+ (95%)</span>
+                    </div>
+                    <div class="student-portal-progress-bar">
+                      <div class="student-portal-progress-fill" style="width: 95%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="student-portal-card">
+              <div class="student-portal-card-header">
+                <h3>Current Enrolled Courses</h3>
+              </div>
+              <div class="student-portal-course-list">
+                <div class="student-portal-course-item">
+                  <div class="student-portal-course-icon blue">
+                    <span class="material-symbols-outlined">code</span>
+                  </div>
+                  <div class="student-portal-course-info">
+                    <h4>Advanced Data Structures</h4>
+                    <p class="student-portal-course-meta">CS302 • Dr. Emily Carter</p>
+                  </div>
+                  <div class="student-portal-course-progress">
+                    <p>Progress: 75%</p>
+                    <div class="student-portal-course-progress-bar">
+                      <div class="student-portal-course-progress-fill" style="width: 75%"></div>
+                    </div>
+                  </div>
+                  <button type="button"><span class="material-symbols-outlined">chevron_right</span></button>
+                </div>
+                <div class="student-portal-course-item">
+                  <div class="student-portal-course-icon purple">
+                    <span class="material-symbols-outlined">database</span>
+                  </div>
+                  <div class="student-portal-course-info">
+                    <h4>Database Management Systems</h4>
+                    <p class="student-portal-course-meta">CS304 • Prof. Michael Ross</p>
+                  </div>
+                  <div class="student-portal-course-progress">
+                    <p>Progress: 40%</p>
+                    <div class="student-portal-course-progress-bar">
+                      <div class="student-portal-course-progress-fill" style="width: 40%"></div>
+                    </div>
+                  </div>
+                  <button type="button"><span class="material-symbols-outlined">chevron_right</span></button>
+                </div>
+                <div class="student-portal-course-item">
+                  <div class="student-portal-course-icon orange">
+                    <span class="material-symbols-outlined">cloud</span>
+                  </div>
+                  <div class="student-portal-course-info">
+                    <h4>Cloud Computing &amp; Virtualization</h4>
+                    <p class="student-portal-course-meta">CS308 • Dr. Sarah Jenkins</p>
+                  </div>
+                  <div class="student-portal-course-progress">
+                    <p>Progress: 90%</p>
+                    <div class="student-portal-course-progress-bar">
+                      <div class="student-portal-course-progress-fill" style="width: 90%"></div>
+                    </div>
+                  </div>
+                  <button type="button"><span class="material-symbols-outlined">chevron_right</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="student-portal-sidebar">
+            <div class="student-portal-fee-card">
+              <h3>Fee Summary</h3>
+              <div class="student-portal-fee-row">
+                <span>Total Outstanding</span>
+                <span class="student-portal-fee-outstanding">$1,200.00</span>
+              </div>
+              <div class="student-portal-fee-row" style="border: none; padding-bottom: 0;">
+                <span>Next Due Date</span>
+                <span>15 Oct, 2024</span>
+              </div>
+              <button class="student-portal-fee-btn" type="button">Pay Fees Online</button>
+            </div>
+            <div class="student-portal-attendance-card">
+              <div class="student-portal-attendance-header">
+                <h3>Attendance</h3>
+                <span class="material-symbols-outlined">event_available</span>
+              </div>
+              <div class="student-portal-attendance-value">
+                <span class="num">94.2%</span>
+                <span class="label">Average</span>
+              </div>
+              <p style="font-size: 0.75rem; opacity: 0.8;">You have missed only 4 sessions this semester. Keep it up!</p>
+              <div class="student-portal-attendance-bar">
+                <div class="student-portal-attendance-bar-fill" style="width: 94%"></div>
+              </div>
+            </div>
+            <div class="student-portal-events-card">
+              <h3>Upcoming Events</h3>
+              <div class="student-portal-event-item">
+                <div class="student-portal-event-date">
+                  <span class="month">SEP</span>
+                  <span class="day">28</span>
+                </div>
+                <div class="student-portal-event-info">
+                  <h4>Mid-Term Exams</h4>
+                  <p>Main Hall • 09:00 AM</p>
+                </div>
+              </div>
+              <div class="student-portal-event-item">
+                <div class="student-portal-event-date">
+                  <span class="month">OCT</span>
+                  <span class="day">02</span>
+                </div>
+                <div class="student-portal-event-info">
+                  <h4>Hackathon 2024</h4>
+                  <p>Innovation Lab • All Day</p>
+                </div>
+              </div>
+              <div class="student-portal-event-item">
+                <div class="student-portal-event-date">
+                  <span class="month">OCT</span>
+                  <span class="day">05</span>
+                </div>
+                <div class="student-portal-event-info">
+                  <h4>Project Submission</h4>
+                  <p>Online Portal • 11:59 PM</p>
+                </div>
+              </div>
+              <button class="student-portal-events-link" type="button">View Full Calendar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="add-student-footer" style="margin-top: 2rem;">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+    <footer class="student-portal-mobile-footer">
+      <button class="active" type="button">
+        <span class="material-symbols-outlined">home</span>
+        <span>Home</span>
+      </button>
+      <button type="button">
+        <span class="material-symbols-outlined">book_5</span>
+        <span>Courses</span>
+      </button>
+      <button type="button">
+        <span class="material-symbols-outlined">calendar_month</span>
+        <span>Schedule</span>
+      </button>
+      <button type="button">
+        <span class="material-symbols-outlined">person</span>
+        <span>Profile</span>
+      </button>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

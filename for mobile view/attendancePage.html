@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Attendance Marking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0052cc",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-white dark:bg-slate-900 shadow-xl overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-10 flex items-center bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 p-4 justify-between">
+<div class="text-slate-900 dark:text-slate-100 flex size-10 shrink-0 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</div>
+<h1 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight flex-1 text-center">Attendance</h1>
+<div class="flex w-10 items-center justify-end">
+<button class="text-slate-900 dark:text-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Selectors Section -->
+<div class="px-4 py-4 space-y-4">
+<div class="flex gap-3">
+<div class="flex-1">
+<label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1 px-1">Batch</label>
+<select class="form-select w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary">
+<option>Grade 10 - Section A</option>
+<option>Grade 10 - Section B</option>
+<option>Grade 11 - Section A</option>
+</select>
+</div>
+<div class="w-32">
+<label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1 px-1">Date</label>
+<div class="relative">
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary pl-3 pr-8 py-2" readonly="" type="text" value="Oct 24, 2023"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+</div>
+<!-- Quick Action -->
+<button class="w-full flex items-center justify-center gap-2 bg-primary/10 dark:bg-primary/20 text-primary font-bold py-3 rounded-xl border border-primary/20">
+<span class="material-symbols-outlined text-xl" data-icon="done_all">done_all</span>
+<span>Mark All Present</span>
+</button>
+</div>
+<!-- Student List Header -->
+<div class="px-4 pt-2 pb-1 flex justify-between items-end">
+<h3 class="text-slate-900 dark:text-slate-100 text-base font-bold">Students (32)</h3>
+<span class="text-xs text-slate-500">Sorted by Roll No.</span>
+</div>
+<!-- Scrollable Student List -->
+<div class="flex-1 overflow-y-auto px-4 pb-32 space-y-3">
+<!-- Student Card 1 -->
+<div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/50 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Student headshot portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJqiElfkHvFZ6cGOn5gSGQzeKuSwfdm1UQpAmCXll6R3k1rxIILz1jVOcT1AiEc6miooxExsqBmTbyiCK2yGtnQ1wkhRfU_YJ893QrF32gmuuBNdCafsQ8ETHAlf7treIG0snFHxK9BA7pzU4CafMpkZ0aNU_Kdefx6zRbudi2cn6OIG9lBPwAdP3TJ1V_wb21uW9wZjdxt_S_vwm_TsZoHfj9VXyv1Qe_StYYjNAlpE8NumRgh1sLFmJ1Efk-BmmgwLmQLpgweWY"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-slate-100 leading-tight">Alex Harrison</p>
+<p class="text-xs text-slate-500">Roll No: 101</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2.5 rounded-lg border border-primary bg-primary text-white text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="check_circle">check_circle</span>
+<span class="text-[10px] mt-0.5">PRESENT</span>
+</button>
+<button class="py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="cancel">cancel</span>
+<span class="text-[10px] mt-0.5">ABSENT</span>
+</button>
+<button class="py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="schedule">schedule</span>
+<span class="text-[10px] mt-0.5">LATE</span>
+</button>
+</div>
+</div>
+<!-- Student Card 2 -->
+<div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/50 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Student headshot portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6ptYP_WydIAfBYgrXysnpPmCG252AqPm4tS0QAwk1NY_293y4y9XhaSw4G-wY9Pa5VIkatYM-U1YN5HTokR5N9cdVA40DMxDnL_MTuqTTEGA63RoyfSQNLeUgoO9oW14mv_wijPKeE-TC7Q7b4DRIpthuvdUBwsX_dqT4z6bCcbestYiHq1VXv_cX3oApyswg4bdUDBSTmoeN8SUgDmcrJUkOTKOV-1mKHH1hC7gDSYKQ5JLadfpMmihj_VM7hoYF49Y5KJq7NAM"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-slate-100 leading-tight">Emma Watson</p>
+<p class="text-xs text-slate-500">Roll No: 102</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="check_circle">check_circle</span>
+<span class="text-[10px] mt-0.5">PRESENT</span>
+</button>
+<button class="py-2.5 rounded-lg border border-red-500 bg-red-500 text-white text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="cancel">cancel</span>
+<span class="text-[10px] mt-0.5">ABSENT</span>
+</button>
+<button class="py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="schedule">schedule</span>
+<span class="text-[10px] mt-0.5">LATE</span>
+</button>
+</div>
+</div>
+<!-- Student Card 3 -->
+<div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/50 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Student headshot portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZmztP5s1B__shXfw6GcSAw1iNLsh7S34ocpjnY9QVVsOG1F7z5YquMnXBmpAdY-4EeHFy9HOd1NG2e_Jp5_HdFmBzXbsWQZ2CJGPcgLLD3XPUm7jEOHOcs5pcqPqYV7EnsIeVP8zjEXfks6YnAiYpO6Rbufdqp8OwV75of4YL0NdNwGVVhrIRN9ZAPCB3idy1WHYMPZc-sZZ3cvH-QKPqgEFTZfGRodgvLDRjrd0ZviCTdZ-ASQYEq_qYplyH7aQBmHp4B7Q3Q0M"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-slate-100 leading-tight">James Miller</p>
+<p class="text-xs text-slate-500">Roll No: 103</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="check_circle">check_circle</span>
+<span class="text-[10px] mt-0.5">PRESENT</span>
+</button>
+<button class="py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="cancel">cancel</span>
+<span class="text-[10px] mt-0.5">ABSENT</span>
+</button>
+<button class="py-2.5 rounded-lg border border-amber-500 bg-amber-500 text-white text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="schedule">schedule</span>
+<span class="text-[10px] mt-0.5">LATE</span>
+</button>
+</div>
+</div>
+<!-- Student Card 4 -->
+<div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/50 shadow-sm opacity-80">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Student headshot portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBYPd6WuU_CJsGN7vpN31wIgSsnupv7OHEShkTvf_pYL0rNBNYqTOgCS0xxCVtHR2ezz8iEIRK_72-8flqO0GR7V46qswuiyL6L1o8km7K1F0DkZR5Qx4VItoz-zooCduxcacj_AGKwUGvemF8j9wP1L4hLN2pxHiDlz-cxp2vLPv315vwzjWaaeWhnOo5ygZhJVDu9b3HRsCDq6roIQykRbmHL8ZI8-MRY75D24uZ6Bx-lGA6G28dssA_Sp9036EF_x3hejLjrjs"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-slate-100 leading-tight">Sophia Chen</p>
+<p class="text-xs text-slate-500">Roll No: 104</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="check_circle">check_circle</span>
+<span class="text-[10px] mt-0.5">PRESENT</span>
+</button>
+<button class="py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="cancel">cancel</span>
+<span class="text-[10px] mt-0.5">ABSENT</span>
+</button>
+<button class="py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="schedule">schedule</span>
+<span class="text-[10px] mt-0.5">LATE</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Summary Bar Bottom Sticky -->
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-4 pb-6 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+<div class="flex justify-between items-center mb-4">
+<div class="flex gap-4">
+<div class="text-center">
+<p class="text-xs text-slate-500 font-semibold uppercase">Present</p>
+<p class="text-lg font-bold text-green-600 dark:text-green-500">28</p>
+</div>
+<div class="text-center">
+<p class="text-xs text-slate-500 font-semibold uppercase">Absent</p>
+<p class="text-lg font-bold text-red-600 dark:text-red-500">02</p>
+</div>
+<div class="text-center">
+<p class="text-xs text-slate-500 font-semibold uppercase">Late</p>
+<p class="text-lg font-bold text-amber-600 dark:text-amber-500">01</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-500 font-semibold uppercase">Pending</p>
+<p class="text-lg font-bold text-slate-400">01</p>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+                Submit Attendance
+            </button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduManage - Teacher Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="admindashboard.html" class="admin-sidebar-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;">
+          <h1 class="admin-sidebar-title">EduManage</h1>
+          <p class="admin-sidebar-subtitle">Admin Portal</p>
+        </a>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="admindashboard.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-nav-item" href="studentlist.html">
+          <span class="material-symbols-outlined">group</span>
+          <span>Students</span>
+        </a>
+        <a class="admin-nav-item" href="batchlist.html">
+          <span class="material-symbols-outlined">layers</span>
+          <span>Batches</span>
+        </a>
+        <a class="admin-nav-item" href="attendance.html">
+          <span class="material-symbols-outlined">calendar_check</span>
+          <span>Attendance</span>
+        </a>
+        <a class="admin-nav-item" href="dewfeelist.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span>Fees</span>
+        </a>
+        <a class="admin-nav-item" href="exam.html">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span>Exams</span>
+        </a>
+        <a class="admin-nav-item active" href="teacherlist.html">
+          <span class="material-symbols-outlined">badge</span>
+          <span>Teachers</span>
+        </a>
+        <a class="admin-nav-item" href="notice.html">
+          <span class="material-symbols-outlined">notifications</span>
+          <span>Notices</span>
+        </a>
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+        <a class="admin-nav-item" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    <div class="admin-mobile-overlay" id="adminMobileOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-mobile-menu-btn" type="button" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2>Teachers</h2>
+          <div class="admin-search">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Search by name, subject, or ID..."/>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <button class="admin-notification-btn" type="button">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="admin-notification-dot"></span>
+          </button>
+          <div class="admin-header-divider"></div>
+          <div class="admin-user">
+            <div class="admin-user-info">
+              <p class="admin-user-name">Alex Johnson</p>
+              <p class="admin-user-role">Super Admin</p>
+            </div>
+            <div class="admin-avatar">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9J9QEiSiXC3XNeJIoEGoRsLOa7wl_tbUeSn1XjhE86k6Nr1LwLbzIPaQ00qn-eA0BxzQj8fKJJ36aGRsToEGfQIjW92IWGFSDPjTDS-7FzCfOkicw634pTY4_QQHz2dOXnPO_h-D6ML2tHoH4DNk9PDM_hhyt_FPliWxJV5vwBoE4qiIEgQU714XlgJQrQSwY4krmBNU6szRYcaQy3SDJSNLqkt1NbiJvQpYoFjNWwrNNowu5rJwQ8qvWSIEOIuY5BRZyOZ8w03A" alt="Admin profile photo"/>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="admin-content">
+        <div class="teacher-list-main">
+          <div class="teacher-list-content">
+            <div class="teacher-list-title-row">
+              <div>
+                <h1 class="teacher-list-title">Teacher Directory</h1>
+                <p class="teacher-list-subtitle">Manage and monitor all registered educators in your institution.</p>
+              </div>
+              <div class="teacher-list-actions">
+                <a href="addnewTeacher.html" class="teacher-list-btn-add" style="text-decoration: none;">
+                  <span class="material-symbols-outlined">add</span>
+                  Add Teacher
+                </a>
+                <button class="teacher-list-btn-filter" type="button">
+                  <span class="material-symbols-outlined">filter_list</span>
+                  Filter
+                </button>
+                <button class="teacher-list-btn-export" type="button">
+                  <span class="material-symbols-outlined">download</span>
+                  Export
+                </button>
+              </div>
+            </div>
+            <div class="teacher-list-table-card">
+              <div class="teacher-list-table-wrapper" id="teacherTableWrapper">
+                <table class="teacher-list-table" id="teacherTable">
+                  <thead>
+                    <tr>
+                      <th class="teacher-col-name">Teacher Name</th>
+                      <th class="teacher-col-subject">Subject</th>
+                      <th class="teacher-col-phone">Phone Number</th>
+                      <th class="teacher-col-batches">Assigned Batches</th>
+                      <th class="teacher-col-date">Join Date</th>
+                      <th class="teacher-col-status">Status</th>
+                      <th class="teacher-col-actions text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="teacher-col-name">
+                        <div class="teacher-list-teacher-cell">
+                          <p class="teacher-list-name">John Smith</p>
+                          <p class="teacher-list-id">ID: EDU-2023-01</p>
+                        </div>
+                      </td>
+                      <td class="teacher-col-subject"><span>Mathematics</span></td>
+                      <td class="teacher-col-phone">+1 234 567 890</td>
+                      <td class="teacher-col-batches">
+                        <span class="teacher-list-batch-tag">Grade 10</span>
+                        <span class="teacher-list-batch-tag">Grade 11</span>
+                      </td>
+                      <td class="teacher-col-date">12 Oct 2023</td>
+                      <td class="teacher-col-status"><span class="teacher-list-status active">Active</span></td>
+                      <td class="teacher-col-actions text-right">
+                        <a href="addnewTeacher.html" class="teacher-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                        <button class="teacher-list-action-btn teacher-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                        <button class="teacher-list-action-btn delete" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="teacher-col-name">
+                        <div class="teacher-list-teacher-cell">
+                          <p class="teacher-list-name">Sarah Jenkins</p>
+                          <p class="teacher-list-id">ID: EDU-2023-45</p>
+                        </div>
+                      </td>
+                      <td class="teacher-col-subject"><span>Physics</span></td>
+                      <td class="teacher-col-phone">+1 987 654 321</td>
+                      <td class="teacher-col-batches"><span class="teacher-list-batch-tag">Grade 12</span></td>
+                      <td class="teacher-col-date">05 Jan 2024</td>
+                      <td class="teacher-col-status"><span class="teacher-list-status active">Active</span></td>
+                      <td class="teacher-col-actions text-right">
+                        <a href="addnewTeacher.html" class="teacher-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                        <button class="teacher-list-action-btn teacher-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                        <button class="teacher-list-action-btn delete" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="teacher-col-name">
+                        <div class="teacher-list-teacher-cell">
+                          <p class="teacher-list-name">Michael Ross</p>
+                          <p class="teacher-list-id">ID: EDU-2022-12</p>
+                        </div>
+                      </td>
+                      <td class="teacher-col-subject"><span>History</span></td>
+                      <td class="teacher-col-phone">+1 456 789 012</td>
+                      <td class="teacher-col-batches">
+                        <span class="teacher-list-batch-tag">Grade 9</span>
+                        <span class="teacher-list-batch-tag">Grade 10</span>
+                      </td>
+                      <td class="teacher-col-date">15 Mar 2023</td>
+                      <td class="teacher-col-status"><span class="teacher-list-status inactive">Inactive</span></td>
+                      <td class="teacher-col-actions text-right">
+                        <a href="addnewTeacher.html" class="teacher-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                        <button class="teacher-list-action-btn teacher-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                        <button class="teacher-list-action-btn delete" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="teacher-col-name">
+                        <div class="teacher-list-teacher-cell">
+                          <p class="teacher-list-name">Emily Davis</p>
+                          <p class="teacher-list-id">ID: EDU-2023-88</p>
+                        </div>
+                      </td>
+                      <td class="teacher-col-subject"><span>English Literature</span></td>
+                      <td class="teacher-col-phone">+1 321 654 098</td>
+                      <td class="teacher-col-batches">
+                        <span class="teacher-list-batch-tag">Grade 11</span>
+                        <span class="teacher-list-batch-tag">Grade 12</span>
+                      </td>
+                      <td class="teacher-col-date">20 Nov 2023</td>
+                      <td class="teacher-col-status"><span class="teacher-list-status active">Active</span></td>
+                      <td class="teacher-col-actions text-right">
+                        <a href="addnewTeacher.html" class="teacher-list-action-btn" title="Edit"><span class="material-symbols-outlined">edit</span></a>
+                        <button class="teacher-list-action-btn teacher-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
+                        <button class="teacher-list-action-btn delete" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="teacher-list-pagination">
+                <p class="teacher-list-pagination-info">Showing 1 to 4 of 24 teachers</p>
+                <div class="teacher-list-pagination-btns">
+                  <button type="button"><span class="material-symbols-outlined">chevron_left</span></button>
+                  <button type="button" class="active">1</button>
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <span style="padding: 0 0.5rem; color: var(--slate-400);">...</span>
+                  <button type="button">6</button>
+                  <button type="button"><span class="material-symbols-outlined">chevron_right</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="add-student-footer">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

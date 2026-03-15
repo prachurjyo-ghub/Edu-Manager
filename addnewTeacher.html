@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add New Teacher - EduManage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="admindashboard.html" class="admin-sidebar-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;">
+          <h1 class="admin-sidebar-title">EduManage</h1>
+          <p class="admin-sidebar-subtitle">Admin Portal</p>
+        </a>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="admindashboard.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-nav-item" href="studentlist.html">
+          <span class="material-symbols-outlined">group</span>
+          <span>Students</span>
+        </a>
+        <a class="admin-nav-item" href="batchlist.html">
+          <span class="material-symbols-outlined">layers</span>
+          <span>Batches</span>
+        </a>
+        <a class="admin-nav-item" href="attendance.html">
+          <span class="material-symbols-outlined">calendar_check</span>
+          <span>Attendance</span>
+        </a>
+        <a class="admin-nav-item" href="dewfeelist.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span>Fees</span>
+        </a>
+        <a class="admin-nav-item" href="exam.html">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span>Exams</span>
+        </a>
+        <a class="admin-nav-item active" href="teacherlist.html">
+          <span class="material-symbols-outlined">badge</span>
+          <span>Teachers</span>
+        </a>
+        <a class="admin-nav-item" href="notice.html">
+          <span class="material-symbols-outlined">notifications</span>
+          <span>Notices</span>
+        </a>
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+        <a class="admin-nav-item" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    <div class="admin-mobile-overlay" id="adminMobileOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-mobile-menu-btn" type="button" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2>Add New Teacher</h2>
+          <div class="admin-search">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Quick search..."/>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <button class="admin-notification-btn" type="button">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="admin-notification-dot"></span>
+          </button>
+          <div class="admin-header-divider"></div>
+          <div class="admin-user">
+            <div class="admin-user-info">
+              <p class="admin-user-name">Alex Johnson</p>
+              <p class="admin-user-role">Super Admin</p>
+            </div>
+            <div class="admin-avatar">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnUdyH2M97O5XANyz9JOaXmoqxifrhdGQafw6fI3kUoUNS06eVRsvoe_hwrThjAi44t0dNt-BJ5pbbGfk551QCciqMZewita0p2IhuiOv0HvcnOWNbH-Q-xxe8uWLcZ-YoiCKA8JUpRj_50vFm-rbCyfQzzt7RXNcElHOOoXlr04C8gY2aDd8rafLrBt8i2E880h8q8KXd2HRxSef3NOwldVAjcKghIiDqSPs4nFB8lb1SLIOBTHgXu3VOfdGkOsNscTr-k4Ydqf8" alt="Profile"/>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="admin-content">
+        <div class="add-teacher-main">
+          <div class="add-teacher-content">
+            <div class="add-teacher-title-row">
+              <div>
+                <h1 class="add-teacher-title">Add New Teacher</h1>
+                <p class="add-teacher-subtitle">Register a new educator into the system.</p>
+              </div>
+              <div class="add-teacher-actions-top">
+                <a href="teacherlist.html" class="add-teacher-btn-cancel">Cancel</a>
+                <button class="add-teacher-btn-save" type="button">Save Teacher Profile</button>
+              </div>
+            </div>
+            <form>
+              <section class="add-teacher-section">
+                <div class="add-teacher-section-header">
+                  <h2>Personal Information</h2>
+                </div>
+                <div class="add-teacher-section-body">
+                  <div class="add-teacher-form-grid">
+                    <div class="add-teacher-photo-row">
+                      <div class="add-teacher-photo-placeholder">
+                        <span class="material-symbols-outlined">add_a_photo</span>
+                      </div>
+                      <div>
+                        <p class="add-teacher-photo-label">Profile Photo</p>
+                        <p class="add-teacher-photo-hint">PNG, JPG up to 5MB. Recommended 400x400.</p>
+                        <button class="add-teacher-upload-btn" type="button">Upload photo</button>
+                      </div>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Full Name</label>
+                      <input class="add-teacher-input" type="text" placeholder="e.g. Dr. Sarah Jenkins"/>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Date of Birth</label>
+                      <input class="add-teacher-input" type="date"/>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Gender</label>
+                      <select class="add-teacher-select">
+                        <option>Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Phone Number</label>
+                      <input class="add-teacher-input" type="tel" placeholder="+1 (555) 000-0000"/>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Email Address</label>
+                      <input class="add-teacher-input" type="email" placeholder="sarah.jenkins@school.edu"/>
+                    </div>
+                    <div class="add-teacher-field full-width">
+                      <label>Home Address</label>
+                      <textarea class="add-teacher-textarea" rows="2" placeholder="Street, City, State, Zip Code"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="add-teacher-section">
+                <div class="add-teacher-section-header">
+                  <h2>Professional Details</h2>
+                </div>
+                <div class="add-teacher-section-body">
+                  <div class="add-teacher-form-grid">
+                    <div class="add-teacher-field">
+                      <label>Subject / Specialization</label>
+                      <input class="add-teacher-input" type="text" placeholder="e.g. Advanced Mathematics"/>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Education / Qualification</label>
+                      <input class="add-teacher-input" type="text" placeholder="e.g. Master's in Applied Physics"/>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Experience (Years)</label>
+                      <input class="add-teacher-input" type="number" placeholder="5"/>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Joining Date</label>
+                      <input class="add-teacher-input" type="date"/>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Annual Salary (USD)</label>
+                      <div class="add-teacher-currency-wrapper">
+                        <span class="add-teacher-currency-symbol">$</span>
+                        <input class="add-teacher-input" type="text" placeholder="65,000"/>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="add-teacher-section">
+                <div class="add-teacher-section-header">
+                  <h2>Account Access</h2>
+                </div>
+                <div class="add-teacher-section-body">
+                  <div class="add-teacher-form-grid">
+                    <div class="add-teacher-field">
+                      <label>Username</label>
+                      <div class="add-teacher-username-wrapper">
+                        <span class="add-teacher-username-prefix">@</span>
+                        <input class="add-teacher-input add-teacher-username-input" type="text" placeholder="username"/>
+                      </div>
+                    </div>
+                    <div class="add-teacher-field">
+                      <label>Password</label>
+                      <div class="add-teacher-password-wrapper">
+                        <input class="add-teacher-input" type="password" placeholder="••••••••"/>
+                        <button class="visibility-btn" type="button">
+                          <span class="material-symbols-outlined">visibility</span>
+                        </button>
+                      </div>
+                      <p class="add-teacher-password-hint">Must be at least 8 characters long.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="add-teacher-form-actions">
+                <button class="add-teacher-btn-discard" type="button">Discard Changes</button>
+                <button class="add-teacher-btn-submit" type="submit">Save Teacher Profile</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <footer class="add-student-footer">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

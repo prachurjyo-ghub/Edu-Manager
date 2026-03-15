@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notice Board - Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="admindashboard.html" class="admin-sidebar-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;">
+          <h1 class="admin-sidebar-title">EduManage</h1>
+          <p class="admin-sidebar-subtitle">Admin Portal</p>
+        </a>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="admindashboard.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-nav-item" href="studentlist.html">
+          <span class="material-symbols-outlined">group</span>
+          <span>Students</span>
+        </a>
+        <a class="admin-nav-item" href="batchlist.html">
+          <span class="material-symbols-outlined">layers</span>
+          <span>Batches</span>
+        </a>
+        <a class="admin-nav-item" href="attendance.html">
+          <span class="material-symbols-outlined">calendar_check</span>
+          <span>Attendance</span>
+        </a>
+        <a class="admin-nav-item" href="dewfeelist.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span>Fees</span>
+        </a>
+        <a class="admin-nav-item" href="exam.html">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span>Exams</span>
+        </a>
+        <a class="admin-nav-item" href="teacherlist.html">
+          <span class="material-symbols-outlined">badge</span>
+          <span>Teachers</span>
+        </a>
+        <a class="admin-nav-item active" href="notice.html">
+          <span class="material-symbols-outlined">notifications</span>
+          <span>Notices</span>
+        </a>
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+        <a class="admin-nav-item" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    <div class="admin-mobile-overlay" id="adminMobileOverlay" aria-hidden="true"></div>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-mobile-menu-btn" type="button" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2>Notice Board</h2>
+          <div class="admin-search">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Search notices..."/>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <button class="admin-notification-btn" type="button">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="admin-notification-dot"></span>
+          </button>
+          <div class="admin-header-divider"></div>
+          <div class="admin-user">
+            <div class="admin-user-info">
+              <p class="admin-user-name">Alex Henderson</p>
+              <p class="admin-user-role">Super Admin</p>
+            </div>
+            <div class="admin-avatar">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDInimiyIPJ9EiZBtxsCVh20FijtQEaSnTD54e9Xp4SkyexZ7rqqhHM6BbXfPzTWReD1UZKEmxfdnCHKdRhxap9zKn_ROrxQPsWLMwCTjKomnUnryHNsAUxP-li7kWTFycBfXdZy1TPNVd-GphT-Bt5qULFAxP9c2DlEd__XMRH6yHQ-u6EDmBfl9flYsyV__bUlX5TRMHYHWleMS7n90-lZnL6MggGx6dLNT7iIoHIFdtz6Cohevw00_Av6lclbSJHUT4qqHRf5bE" alt="Admin Profile"/>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="notice-main">
+          <div class="notice-title-row">
+            <div>
+              <h1 class="notice-title">Notice Board</h1>
+              <p class="notice-subtitle">Create and manage announcements for students and staff.</p>
+            </div>
+            <button class="notice-btn-add" type="button">
+              <span class="material-symbols-outlined">add</span>
+              Add New Notice
+            </button>
+          </div>
+          <!-- Filter Bar -->
+          <div class="notice-filters" id="noticeFilters">
+            <button class="notice-filter-tab-all" type="button">All Notices</button>
+            <button class="notice-filters-filter-toggle" type="button" aria-label="Show filters" id="noticeFiltersToggle">
+              <span class="material-symbols-outlined">filter_list</span>
+            </button>
+            <div class="notice-filters-extra" id="noticeFiltersExtra">
+              <div class="notice-filter-tabs-inner">
+                <button class="notice-filter-tab-inner" type="button">Drafts</button>
+                <button class="notice-filter-tab-inner" type="button">Published</button>
+              </div>
+              <div class="notice-filter-right">
+                <div class="notice-select-wrapper">
+                  <select class="notice-select-field">
+                    <option>Target Audience</option>
+                    <option>All Audience</option>
+                    <option>Students</option>
+                    <option>Teachers</option>
+                    <option>Admins</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+                <div class="notice-select-wrapper">
+                  <select class="notice-select-field">
+                    <option>Sort by Date</option>
+                    <option>Newest First</option>
+                    <option>Oldest First</option>
+                  </select>
+                  <span class="material-symbols-outlined">calendar_today</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notice Cards Grid -->
+          <div class="notice-cards-grid">
+            <!-- Card 1 -->
+            <article class="notice-card">
+              <div class="notice-card-thumb">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIZj8cW9DYFfQWHh5_1fagKab5r8W9fteb4oIDANdK8h-iX7WQeA8F3RJLF_zD7huQLJ34AqWpNsSnSRl0I4NZsidQNa3JAYOp-3Dh9xvNLC0L2WECo5UgKgF2N_ahmEtapVdBe8mxZtHa0hRoJM9q4YaNa5WLdfDLk5Ag75WIh2evfYxw7BGzBafovFF2LyNjueTS9JLu-SBp7GbD_mGkrDIyodwC9YggvsWqgu3aPeEzwUHWQaHx6Lnd1LDQ_A0wvTm3Pj0w5TU" alt="Notice Thumbnail"/>
+                <div class="notice-badge-overlay">
+                  <span class="notice-badge published">Published</span>
+                </div>
+              </div>
+              <div class="notice-card-body">
+                <div>
+                  <p class="notice-card-category">Sports</p>
+                  <h4>Annual Sports Meet 2024 - Schedule Released</h4>
+                  <p>The upcoming annual sports meet is scheduled for November 15th. All students participating...</p>
+                </div>
+                <div class="notice-card-footer-inner">
+                  <div class="notice-card-meta-col">
+                    <span><span class="material-symbols-outlined">groups</span> Students</span>
+                    <span><span class="material-symbols-outlined">event</span> Oct 24, 2023</span>
+                  </div>
+                  <div class="notice-card-actions">
+                    <button class="notice-btn-icon" type="button"><span class="material-symbols-outlined">edit</span></button>
+                    <button class="notice-btn-icon" type="button"><span class="material-symbols-outlined">visibility</span></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="notice-card">
+              <div class="notice-card-thumb">
+                <div class="notice-card-placeholder bg-blue">
+                  <span class="material-symbols-outlined">menu_book</span>
+                </div>
+                <div class="notice-badge-overlay">
+                  <span class="notice-badge blue">Published</span>
+                </div>
+              </div>
+              <div class="notice-card-body">
+                <div>
+                  <p class="notice-card-category">Curriculum</p>
+                  <h4>Staff Meeting: Curriculum Review Q4</h4>
+                  <p>Mandatory meeting for all subject heads to review the final semester progress.</p>
+                </div>
+                <div class="notice-card-footer-inner">
+                  <div class="notice-card-meta-col">
+                    <span><span class="material-symbols-outlined">person</span> Teachers</span>
+                    <span><span class="material-symbols-outlined">event</span> Oct 22, 2023</span>
+                  </div>
+                  <div class="notice-card-actions">
+                    <button class="notice-btn-icon" type="button"><span class="material-symbols-outlined">edit</span></button>
+                    <button class="notice-btn-icon" type="button"><span class="material-symbols-outlined">visibility</span></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="notice-card">
+              <div class="notice-card-thumb">
+                <div class="notice-card-placeholder bg-slate">
+                  <span class="material-symbols-outlined">payments</span>
+                </div>
+                <div class="notice-badge-overlay">
+                  <span class="notice-badge draft">Draft</span>
+                </div>
+              </div>
+              <div class="notice-card-body">
+                <div>
+                  <p class="notice-card-category">Finance</p>
+                  <h4>Fee Structure Update - 2025</h4>
+                  <p>Updates regarding the new scholarship programs and adjusted tuition fees.</p>
+                </div>
+                <div class="notice-card-footer-inner">
+                  <div class="notice-card-meta-col">
+                    <span><span class="material-symbols-outlined">admin_panel_settings</span> Admins</span>
+                    <span><span class="material-symbols-outlined">history_edu</span> Oct 20, 2023</span>
+                  </div>
+                  <div class="notice-card-actions">
+                    <button class="notice-btn-icon" type="button"><span class="material-symbols-outlined">edit</span></button>
+                    <button class="notice-btn-sm solid" type="button">Publish Now</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="notice-card">
+              <div class="notice-card-thumb">
+                <div class="notice-card-placeholder bg-green">
+                  <span class="material-symbols-outlined">celebration</span>
+                </div>
+                <div class="notice-badge-overlay">
+                  <span class="notice-badge published">Published</span>
+                </div>
+              </div>
+              <div class="notice-card-body">
+                <div>
+                  <p class="notice-card-category">Events</p>
+                  <h4>Parent-Teacher Conference Details</h4>
+                  <p>Time slots and room assignments for the upcoming bi-monthly PTC meeting.</p>
+                </div>
+                <div class="notice-card-footer-inner">
+                  <div class="notice-card-meta-col">
+                    <span><span class="material-symbols-outlined">public</span> All Audience</span>
+                    <span><span class="material-symbols-outlined">event</span> Oct 18, 2023</span>
+                  </div>
+                  <div class="notice-card-actions">
+                    <button class="notice-btn-icon" type="button"><span class="material-symbols-outlined">edit</span></button>
+                    <button class="notice-btn-icon" type="button"><span class="material-symbols-outlined">visibility</span></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="notice-card">
+              <div class="notice-card-thumb">
+                <div class="notice-card-placeholder bg-orange">
+                  <span class="material-symbols-outlined">holiday_village</span>
+                </div>
+                <div class="notice-badge-overlay">
+                  <span class="notice-badge published">Published</span>
+                </div>
+              </div>
+              <div class="notice-card-body">
+                <div>
+                  <p class="notice-card-category">Holiday</p>
+                  <h4>Dussehra &amp; Diwali Break Announcement</h4>
+                  <p>Institute will remain closed for the following dates during the festive season.</p>
+                </div>
+                <div class="notice-card-footer-inner">
+                  <div class="notice-card-meta-col">
+                    <span><span class="material-symbols-outlined">public</span> All Audience</span>
+                    <span><span class="material-symbols-outlined">event</span> Oct 15, 2023</span>
+                  </div>
+                  <div class="notice-card-actions">
+                    <button class="notice-btn-icon" type="button"><span class="material-symbols-outlined">edit</span></button>
+                    <button class="notice-btn-icon" type="button"><span class="material-symbols-outlined">visibility</span></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pagination -->
+          <div class="notice-pagination">
+            <p class="notice-pagination-info">Showing <strong>1</strong> to <strong>5</strong> of <strong>24</strong> notices</p>
+            <div class="notice-pagination-btns">
+              <button type="button" disabled>Previous</button>
+              <button type="button" class="active">1</button>
+              <button type="button">2</button>
+              <button type="button">3</button>
+              <button type="button">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="add-student-footer">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

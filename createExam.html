@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduManage - Schedule New Exam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="admindashboard.html" class="admin-sidebar-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;">
+          <h1 class="admin-sidebar-title">EduManage</h1>
+          <p class="admin-sidebar-subtitle">Admin Portal</p>
+        </a>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="admindashboard.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-nav-item" href="studentlist.html">
+          <span class="material-symbols-outlined">group</span>
+          <span>Students</span>
+        </a>
+        <a class="admin-nav-item" href="batchlist.html">
+          <span class="material-symbols-outlined">layers</span>
+          <span>Batches</span>
+        </a>
+        <a class="admin-nav-item" href="attendance.html">
+          <span class="material-symbols-outlined">calendar_check</span>
+          <span>Attendance</span>
+        </a>
+        <a class="admin-nav-item" href="dewfeelist.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span>Fees</span>
+        </a>
+        <a class="admin-nav-item active" href="exam.html">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span>Exams</span>
+        </a>
+        <a class="admin-nav-item" href="teacherlist.html">
+          <span class="material-symbols-outlined">badge</span>
+          <span>Teachers</span>
+        </a>
+        <a class="admin-nav-item" href="notice.html">
+          <span class="material-symbols-outlined">notifications</span>
+          <span>Notices</span>
+        </a>
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+        <a class="admin-nav-item" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    <div class="admin-mobile-overlay" id="adminMobileOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-mobile-menu-btn" type="button" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2>Create New Exam</h2>
+          <div class="admin-search">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Search..."/>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <button class="admin-notification-btn" type="button">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="admin-notification-dot"></span>
+          </button>
+          <div class="admin-header-divider"></div>
+          <div class="admin-user">
+            <div class="admin-user-info">
+              <p class="admin-user-name">Alex Johnson</p>
+              <p class="admin-user-role">Super Admin</p>
+            </div>
+            <div class="admin-avatar">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRWOQ8-b88J-YkyIkDvStCE3Jsw9ppLXkl5Ylbk2nm86W_tM8rRbElx9jEpGghK7Qvee7iHA90-biGyGJy69Ph0XJ6zyn4QUK7Fdu1ShSfjlFdOIVpXccl3wbuFjm_9LNL-4PtDqr-ucRTOv1Ee2_Rr7z471kuew-q_0f802jlAH53wSeuyNYe-HpoYNC4dP5-jQ7P0OYxWX5SwQSZXn8NJm_ZuLXbIuk_ID0KEHLGrFtvrsx4Gz0Lzg5JmGu1a1pk3_zPDcS6rCs" alt="Profile"/>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="admin-content">
+        <div class="create-exam-main">
+          <div class="create-exam-content">
+            <h1 class="create-exam-title">Create New Exam</h1>
+            <p class="create-exam-subtitle">Fill in the technical and logistical details to schedule a new examination.</p>
+            <div class="create-exam-form-card">
+              <form class="create-exam-form">
+                <section class="create-exam-section">
+                  <h3>Basic Information</h3>
+                  <div class="create-exam-form-grid">
+                    <div class="create-exam-field full-width">
+                      <label>Exam Name</label>
+                      <input class="create-exam-input" type="text" placeholder="e.g. Mid-term Physics Assessment 2024"/>
+                    </div>
+                    <div class="create-exam-field">
+                      <label>Select Batch</label>
+                      <select class="create-exam-select">
+                        <option>Grade 10 - Section A</option>
+                        <option>Grade 10 - Section B</option>
+                        <option>Grade 11 - Science</option>
+                        <option>Grade 12 - Commerce</option>
+                      </select>
+                    </div>
+                    <div class="create-exam-field">
+                      <label>Select Subject</label>
+                      <select class="create-exam-select">
+                        <option>Mathematics</option>
+                        <option>Physics</option>
+                        <option>Chemistry</option>
+                        <option>Computer Science</option>
+                      </select>
+                    </div>
+                  </div>
+                </section>
+                <hr class="create-exam-divider"/>
+                <section class="create-exam-section">
+                  <h3>Schedule &amp; Timing</h3>
+                  <div class="create-exam-form-grid cols-3">
+                    <div class="create-exam-field">
+                      <label>Exam Date</label>
+                      <input class="create-exam-input" type="date"/>
+                    </div>
+                    <div class="create-exam-field">
+                      <label>Start Time</label>
+                      <input class="create-exam-input" type="time"/>
+                    </div>
+                    <div class="create-exam-field">
+                      <label>End Time</label>
+                      <input class="create-exam-input" type="time"/>
+                    </div>
+                  </div>
+                </section>
+                <hr class="create-exam-divider"/>
+                <section class="create-exam-section">
+                  <h3>Grading Schema</h3>
+                  <div class="create-exam-form-grid">
+                    <div class="create-exam-field">
+                      <label>Full Marks</label>
+                      <div style="position: relative;">
+                        <input class="create-exam-input" type="number" placeholder="100"/>
+                        <span style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--slate-400); font-size: 0.75rem; font-weight: 700;">PTS</span>
+                      </div>
+                    </div>
+                    <div class="create-exam-field">
+                      <label>Pass Marks</label>
+                      <div style="position: relative;">
+                        <input class="create-exam-input" type="number" placeholder="35"/>
+                        <span style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--slate-400); font-size: 0.75rem; font-weight: 700;">PTS</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <hr class="create-exam-divider"/>
+                <section class="create-exam-section">
+                  <h3>Exam Guidelines</h3>
+                  <div class="create-exam-field full-width">
+                    <label>Instructions for Students</label>
+                    <textarea class="create-exam-textarea" rows="4" placeholder="Enter rules, allowed materials, and special instructions here..."></textarea>
+                  </div>
+                </section>
+                <div class="create-exam-form-actions">
+                  <a href="exam.html" class="create-exam-btn-discard" style="text-decoration: none; text-align: center;">Discard Draft</a>
+                  <button class="create-exam-btn-submit" type="submit">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                    Schedule Exam
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="create-exam-info-cards">
+              <div class="create-exam-info-card">
+                <span class="material-symbols-outlined">info</span>
+                <p>Scheduled exams will automatically notify all students in the selected batch via email and mobile app.</p>
+              </div>
+              <div class="create-exam-info-card">
+                <span class="material-symbols-outlined">timer</span>
+                <p>Duration will be calculated automatically based on start and end times provided.</p>
+              </div>
+              <div class="create-exam-info-card">
+                <span class="material-symbols-outlined">security</span>
+                <p>All exams are proctored by default. You can change security settings in the 'Exam Rules' panel later.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="add-student-footer">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
