@@ -53,10 +53,6 @@
           <span class="material-symbols-outlined">notifications</span>
           <span>Notices</span>
         </a>
-        <a class="admin-nav-item" href="#">
-          <span class="material-symbols-outlined">bar_chart</span>
-          <span>Reports</span>
-        </a>
       </nav>
       <div class="admin-sidebar-footer">
         <a class="admin-nav-item" href="#">
@@ -94,7 +90,7 @@
               <p class="admin-user-role">Super Admin</p>
             </div>
             <div class="admin-avatar">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAARkuktOXHsqb0_wkTWnoBz7Og772Rn4WIQmvy8T7Ao7uDqy8-7CtPJx11Et2pZbJJxYHdUUuQ8ScZ8aK2r2ntI5yBYSUblX82pNie4CG21jEfJ8qqYxcfvCAcA6xc31LUnbDPcUuKDF-0SGI_8b0CBomuWdUBG__Ztj4ONxla7sltiNukhix2nP5DKrVkghxlwaDwub0vhs2_ct-2R6GWpwEx-Tb0EJjgtTEPwJRDMhg-hChtR8jCuyjxqoWl3-e5qJHMHTouM4" alt="User profile avatar"/>
+              <img src="mentor_6854607.png" alt="User profile avatar"/>
             </div>
           </div>
         </div>
@@ -111,22 +107,19 @@
                 <span class="material-symbols-outlined">file_download</span>
                 Export Report
               </button>
-              <a href="fee.html" class="duefees-btn-collect" style="text-decoration: none;">
+              <a href="studentlist.html?mode=collectFee" class="duefees-btn-collect" style="text-decoration: none;">
                 <span class="material-symbols-outlined">add</span>
                 Collect Fee
               </a>
             </div>
           </div>
           <div class="duefees-tabs no-scrollbar" id="duefeesTabs">
-            <a href="dewfeelist.html" class="duefees-tab">All Fees</a>
+            <button class="duefees-tab active" type="button" id="duefeesTabDue">Due (This Month)</button>
+            <button class="duefees-tab" type="button" id="duefeesTabPaid">Paid (This Month)</button>
             <button class="duefees-tabs-filter-toggle" type="button" aria-label="Show filters" id="duefeesTabsFilterToggle">
               <span class="material-symbols-outlined">filter_list</span>
             </button>
-            <div class="duefees-tabs-extra" id="duefeesTabsExtra">
-              <a href="dewfeelist.html" class="duefees-tab active">Overdue <span class="duefees-tab-badge">12</span></a>
-              <a href="dewfeelist.html" class="duefees-tab">Paid</a>
-              <a href="dewfeelist.html" class="duefees-tab">Pending</a>
-            </div>
+            
           </div>
           <div class="duefees-table-wrapper" id="duefeesTableWrapper">
             <table class="duefees-table" id="duefeesTable">
@@ -139,85 +132,53 @@
                   <th class="duefees-col-paid">Paid</th>
                   <th class="duefees-col-due" style="text-align: right;">Due Amount</th>
                   <th class="duefees-col-status" style="text-align: center;">Status</th>
-                  <th class="duefees-col-actions" style="text-align: right;">Actions</th>
+                  <th class="duefees-col-actions" style="text-align: right;">Actions / Info</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td class="duefees-col-name">
-                    <a href="studentPortal.html" style="text-decoration: none; color: inherit;">Arjun Mehta</a>
-                  </td>
-                  <td class="duefees-col-batch">Grade 10-A</td>
-                  <td class="duefees-col-month">October</td>
-                  <td class="duefees-col-payable">$1,200</td>
-                  <td class="duefees-col-paid">$0</td>
-                  <td class="duefees-col-due" style="text-align: right;"><span style="color: var(--red-500); font-weight: 700;">$1,200</span></td>
-                  <td class="duefees-col-status" style="text-align: center;"><span class="duefees-status-unpaid">Unpaid</span></td>
-                  <td class="duefees-col-actions" style="text-align: right;">
-                    <button class="duefees-action-btn duefees-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
-                    <a href="fee.html" class="duefees-action-btn" title="Collect Fee"><span class="material-symbols-outlined">edit</span></a>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="duefees-col-name">
-                    <a href="studentPortal.html" style="text-decoration: none; color: inherit;">Sana Khan</a>
-                  </td>
-                  <td class="duefees-col-batch">Grade 12-C</td>
-                  <td class="duefees-col-month">October</td>
-                  <td class="duefees-col-payable">$1,500</td>
-                  <td class="duefees-col-paid">$1,500</td>
-                  <td class="duefees-col-due" style="text-align: right;"><span style="color: #059669; font-weight: 700;">$0</span></td>
-                  <td class="duefees-col-status" style="text-align: center;"><span class="duefees-status-paid">Paid</span></td>
-                  <td class="duefees-col-actions" style="text-align: right;">
-                    <button class="duefees-action-btn duefees-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
-                    <a href="fee.html" class="duefees-action-btn" title="Collect Fee"><span class="material-symbols-outlined">edit</span></a>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="duefees-col-name">
-                    <a href="studentPortal.html" style="text-decoration: none; color: inherit;">Leo Das</a>
-                  </td>
-                  <td class="duefees-col-batch">Grade 9-B</td>
-                  <td class="duefees-col-month">September</td>
-                  <td class="duefees-col-payable">$1,000</td>
-                  <td class="duefees-col-paid">$400</td>
-                  <td class="duefees-col-due" style="text-align: right;"><span style="color: #d97706; font-weight: 700;">$600</span></td>
-                  <td class="duefees-col-status" style="text-align: center;"><span class="duefees-status-partial">Partial</span></td>
-                  <td class="duefees-col-actions" style="text-align: right;">
-                    <button class="duefees-action-btn duefees-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
-                    <a href="fee.html" class="duefees-action-btn" title="Collect Fee"><span class="material-symbols-outlined">edit</span></a>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="duefees-col-name">
-                    <a href="studentPortal.html" style="text-decoration: none; color: inherit;">Mina Lee</a>
-                  </td>
-                  <td class="duefees-col-batch">Grade 11-A</td>
-                  <td class="duefees-col-month">October</td>
-                  <td class="duefees-col-payable">$1,300</td>
-                  <td class="duefees-col-paid">$0</td>
-                  <td class="duefees-col-due" style="text-align: right;"><span style="color: var(--red-500); font-weight: 700;">$1,300</span></td>
-                  <td class="duefees-col-status" style="text-align: center;"><span class="duefees-status-unpaid">Unpaid</span></td>
-                  <td class="duefees-col-actions" style="text-align: right;">
-                    <button class="duefees-action-btn duefees-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
-                    <a href="fee.html" class="duefees-action-btn" title="Collect Fee"><span class="material-symbols-outlined">edit</span></a>
-                  </td>
-                </tr>
+              <tbody id="duefeesTableBody">
+                <tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--slate-400)">Loading…</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="duefees-pagination">
-            <p class="duefees-pagination-info">Showing 1 to 4 of 48 students</p>
+          <div class="duefees-pagination" id="duefeesPagination">
+            <p class="duefees-pagination-info" id="duefeesPagInfo">—</p>
             <div class="duefees-pagination-btns">
-              <a href="#"><span class="material-symbols-outlined">chevron_left</span></a>
-              <a href="#" class="active">1</a>
-              <a href="#">2</a>
-              <a href="#">3</a>
-              <span style="padding: 0 0.5rem; color: var(--slate-400);">...</span>
-              <a href="#">12</a>
-              <a href="#"><span class="material-symbols-outlined">chevron_right</span></a>
+              <a href="#" id="duefeesPagPrev"><span class="material-symbols-outlined">chevron_left</span></a>
+              <a href="#" id="duefeesPagNext"><span class="material-symbols-outlined">chevron_right</span></a>
             </div>
           </div>
+
+          <script>
+            (function () {
+              var tabDue = document.getElementById('duefeesTabDue');
+              var tabPaid = document.getElementById('duefeesTabPaid');
+              var tbody = document.getElementById('duefeesTableBody');
+              var table = document.getElementById('duefeesTable');
+              if (!tabDue || !tabPaid || !tbody || !table) return;
+              function setActive(which) {
+                tabDue.classList.toggle('active', which === 'due');
+                tabPaid.classList.toggle('active', which === 'paid');
+                table.classList.toggle('paid-mode', which === 'paid');
+              }
+              function rewireExpand() {
+                if (window.EduManage && EduManage.duefeesTableExpand && typeof EduManage.duefeesTableExpand.init === 'function') {
+                  EduManage.duefeesTableExpand.init();
+                }
+              }
+              tabDue.addEventListener('click', function () {
+                setActive('due');
+                if (window.__renderDueFeesTab) window.__renderDueFeesTab('due');
+                else if (window.__dueFeeRowsHtml) tbody.innerHTML = window.__dueFeeRowsHtml;
+                rewireExpand();
+              });
+              tabPaid.addEventListener('click', function () {
+                setActive('paid');
+                if (window.__renderDueFeesTab) window.__renderDueFeesTab('paid');
+                else if (window.__paidFeeRows) tbody.innerHTML = window.__paidFeeRows || '<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--slate-400)">No paid fees this month.</td></tr>';
+                rewireExpand();
+              });
+            })();
+          </script>
         </main>
         <footer class="add-student-footer">
           © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
@@ -225,6 +186,12 @@
       </div>
     </main>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="firebase.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

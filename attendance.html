@@ -53,10 +53,6 @@
           <span class="material-symbols-outlined">notifications</span>
           <span>Notices</span>
         </a>
-        <a class="admin-nav-item" href="#">
-          <span class="material-symbols-outlined">bar_chart</span>
-          <span>Reports</span>
-        </a>
       </nav>
       <div class="admin-sidebar-footer">
         <a class="admin-nav-item" href="#">
@@ -94,7 +90,7 @@
               <p class="admin-user-role">Super Admin</p>
             </div>
             <div class="admin-avatar">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjXiUKVp8aTRYedZqRGBEnQVkBH0atFoa6WMJiBF8eC2p1mO4P79yc7WczLkDTWa2JJfugPzeWNN3Q-MIPYDyGnuiahOU41xBSxUZolHgNczUoCFJsVNH8SUq9O4JxxcpcfyiqhDjhvnXSfhVdmb3bJeXsUikqNao_N-L0IoC7O_-DxTtWMHp9MJJsN4X58RTzO_CxaMJjweigHGmhHojGh09INN7N32JLERzMG2WPjvvALyEyJY-FRLxvOiCH_i7XLmK4SH8US7I" alt="Admin user profile picture"/>
+              <img src="mentor_6854607.png" alt="Admin user profile picture"/>
             </div>
           </div>
         </div>
@@ -117,28 +113,20 @@
                 <label>Select Batch</label>
             <div class="attendance-select-wrapper">
               <select class="attendance-select" id="batchSelect">
-                <option>Grade 10 - Section A</option>
-                <option>Grade 10 - Section B</option>
-                <option>Grade 11 - Science</option>
-                <option>Grade 12 - Commerce</option>
+                <option value="">Loading batches…</option>
               </select>
               <span class="material-symbols-outlined">expand_more</span>
             </div>
           </div>
           <div class="attendance-field">
             <label>Select Date</label>
-            <input class="attendance-input" type="date" id="dateSelect" value="2023-10-25"/>
+            <input class="attendance-input" type="date" id="dateSelect"/>
           </div>
-          <div class="attendance-field">
-            <label>Subject (Optional)</label>
-            <div class="attendance-select-wrapper">
-              <select class="attendance-select" id="subjectSelect">
-                <option>Mathematics</option>
-                <option>Physics</option>
-                <option>History</option>
-              </select>
-              <span class="material-symbols-outlined">expand_more</span>
-            </div>
+          <div class="attendance-field" style="display:flex;align-items:flex-end;">
+            <button class="attendance-btn-mark-all" type="button" id="loadStudentsBtn" style="background:var(--primary);color:#fff;">
+              <span class="material-symbols-outlined">group</span>
+              Load Students
+            </button>
           </div>
         </div>
         <div class="attendance-table-card">
@@ -152,79 +140,10 @@
                 </tr>
               </thead>
               <tbody id="attendanceTableBody">
-                <tr data-student="1">
-                  <td>101</td>
-                  <td>
-                    <div class="attendance-student-cell">
-                      <div class="attendance-avatar">AJ</div>
-                      <span>Alice Johnson</span>
-                    </div>
-                  </td>
-                  <td>
-                    <label class="attendance-present-check">
-                      <input type="checkbox" class="attendance-present-checkbox" checked>
-                      <span>Present</span>
-                    </label>
-                  </td>
-                </tr>
-                <tr data-student="2">
-                  <td>102</td>
-                  <td>
-                    <div class="attendance-student-cell">
-                      <div class="attendance-avatar">BS</div>
-                      <span>Bob Smith</span>
-                    </div>
-                  </td>
-                  <td>
-                    <label class="attendance-present-check">
-                      <input type="checkbox" class="attendance-present-checkbox">
-                      <span>Present</span>
-                    </label>
-                  </td>
-                </tr>
-                <tr data-student="3">
-                  <td>103</td>
-                  <td>
-                    <div class="attendance-student-cell">
-                      <div class="attendance-avatar">CD</div>
-                      <span>Charlie Davis</span>
-                    </div>
-                  </td>
-                  <td>
-                    <label class="attendance-present-check">
-                      <input type="checkbox" class="attendance-present-checkbox">
-                      <span>Present</span>
-                    </label>
-                  </td>
-                </tr>
-                <tr data-student="4">
-                  <td>104</td>
-                  <td>
-                    <div class="attendance-student-cell">
-                      <div class="attendance-avatar">EM</div>
-                      <span>Eva Miller</span>
-                    </div>
-                  </td>
-                  <td>
-                    <label class="attendance-present-check">
-                      <input type="checkbox" class="attendance-present-checkbox" checked>
-                      <span>Present</span>
-                    </label>
-                  </td>
-                </tr>
-                <tr data-student="5">
-                  <td>105</td>
-                  <td>
-                    <div class="attendance-student-cell">
-                      <div class="attendance-avatar">FW</div>
-                      <span>Frank Wilson</span>
-                    </div>
-                  </td>
-                  <td>
-                    <label class="attendance-present-check">
-                      <input type="checkbox" class="attendance-present-checkbox" checked>
-                      <span>Present</span>
-                    </label>
+                <tr>
+                  <td colspan="3" style="text-align:center;padding:2rem;color:var(--slate-400)">
+                    <span class="material-symbols-outlined" style="font-size:2.5rem;display:block;margin-bottom:0.5rem">groups</span>
+                    Select a batch and date, then click <strong>Load Students</strong>
                   </td>
                 </tr>
               </tbody>
@@ -237,11 +156,15 @@
             <div class="attendance-summary-items">
               <div class="attendance-summary-item">
                 <div class="attendance-summary-dot green"></div>
-                <span>Present: <strong id="presentCount">3</strong></span>
+                <span>Present: <strong id="presentCount">0</strong></span>
+              </div>
+              <div class="attendance-summary-item">
+                <div class="attendance-summary-dot" style="background:#f59e0b"></div>
+                <span>Late: <strong id="lateCount">0</strong></span>
               </div>
               <div class="attendance-summary-item">
                 <div class="attendance-summary-dot red"></div>
-                <span>Absent: <strong id="absentCount">2</strong></span>
+                <span>Absent: <strong id="absentCount">0</strong></span>
               </div>
             </div>
           </div>
@@ -261,11 +184,11 @@
       </footer>
     </main>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
   <script src="app.js"></script>
-  <script>
-    if (typeof EduManage !== 'undefined' && EduManage.attendance) {
-      EduManage.attendance.init();
-    }
-  </script>
 </body>
 </html>

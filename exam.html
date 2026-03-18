@@ -53,10 +53,6 @@
           <span class="material-symbols-outlined">notifications</span>
           <span>Notices</span>
         </a>
-        <a class="admin-nav-item" href="#">
-          <span class="material-symbols-outlined">bar_chart</span>
-          <span>Reports</span>
-        </a>
       </nav>
       <div class="admin-sidebar-footer">
         <a class="admin-nav-item" href="#">
@@ -94,7 +90,7 @@
               <p class="admin-user-role">Super Admin</p>
             </div>
             <div class="admin-avatar">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiyAvYn6xSZzknoASMzOcZ0Dhz4SqMvqkHlyNllJIDD1mCuetw62SeX3XwuEo0WvMOUGWFOw5Soaw65DokIVJH_Oijn9aS6GUGOg6BN8vyMjov-PjiJobid0TJjHBpNIdJv_0fh1zzbhFetEFFIJkQKBoBkrzzBdCv3ZoDCEgv8gsHwLeKObUnpnry_IvX64O3tbaLBkzCTRMVqM8jiqtQ8GF2AYbk1n7cMb2xf6uZVGU5VnYaxFGtD7SRa3kaWMTBQoQtm8OA6ME" alt="Profile"/>
+              <img src="mentor_6854607.png" alt="Profile"/>
             </div>
           </div>
         </div>
@@ -135,69 +131,10 @@
                     <th class="exam-col-actions text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td class="exam-col-name">
-                      <div style="font-weight: 600;">Mid-term Mathematics</div>
-                      <div style="font-size: 0.75rem; color: var(--slate-500);">ID: EX-2024-001</div>
-                    </td>
-                    <td class="exam-col-batch">2024-A (Fall)</td>
-                    <td class="exam-col-subject"><span class="exam-subject-tag primary">Advanced Algebra</span></td>
-                    <td class="exam-col-date">Oct 15, 2024</td>
-                    <td class="exam-col-marks" style="text-align: center;">100</td>
-                    <td class="exam-col-status"><span class="exam-status amber">Scheduled</span></td>
-                    <td class="exam-col-actions text-right">
-                      <a href="marksInput.html" class="exam-action-btn" title="Edit / Enter Marks"><span class="material-symbols-outlined">edit</span></a>
-                      <button class="exam-action-btn exam-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
-                      <button class="exam-action-btn delete" title="Delete"><span class="material-symbols-outlined">delete</span></button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="exam-col-name">
-                      <div style="font-weight: 600;">Chemistry Lab Finals</div>
-                      <div style="font-size: 0.75rem; color: var(--slate-500);">ID: EX-2023-089</div>
-                    </td>
-                    <td class="exam-col-batch">2023-B (Spring)</td>
-                    <td class="exam-col-subject"><span class="exam-subject-tag green">Organic Chem</span></td>
-                    <td class="exam-col-date">Sep 20, 2023</td>
-                    <td class="exam-col-marks" style="text-align: center;">50</td>
-                    <td class="exam-col-status"><span class="exam-status green">Completed</span></td>
-                    <td class="exam-col-actions text-right">
-                      <a href="marksInput.html" class="exam-action-btn" title="Edit / Enter Marks"><span class="material-symbols-outlined">edit</span></a>
-                      <button class="exam-action-btn exam-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
-                      <button class="exam-action-btn delete" title="Delete"><span class="material-symbols-outlined">delete</span></button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="exam-col-name">
-                      <div style="font-weight: 600;">Literature Unit Test 1</div>
-                      <div style="font-size: 0.75rem; color: var(--slate-500);">ID: EX-2024-042</div>
-                    </td>
-                    <td class="exam-col-batch">2024-A (Fall)</td>
-                    <td class="exam-col-subject"><span class="exam-subject-tag purple">English Literature</span></td>
-                    <td class="exam-col-date">Nov 05, 2024</td>
-                    <td class="exam-col-marks" style="text-align: center;">25</td>
-                    <td class="exam-col-status"><span class="exam-status amber">Scheduled</span></td>
-                    <td class="exam-col-actions text-right">
-                      <a href="marksInput.html" class="exam-action-btn" title="Edit / Enter Marks"><span class="material-symbols-outlined">edit</span></a>
-                      <button class="exam-action-btn exam-action-expand" type="button" title="Expand full table" aria-label="Expand"><span class="material-symbols-outlined">unfold_more</span></button>
-                      <button class="exam-action-btn delete" title="Delete"><span class="material-symbols-outlined">delete</span></button>
-                    </td>
-                  </tr>
+                <tbody id="examTableBody">
+                  <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--slate-400)">Loading…</td></tr>
                 </tbody>
               </table>
-            </div>
-          </div>
-          <div class="exam-pagination">
-            <!-- <p class="exam-pagination-info">Showing <strong>1</strong> to <strong>3</strong> of <strong>42</strong> </p> -->
-            <div class="exam-pagination-btns">
-              <button type="button"><span class="material-symbols-outlined">chevron_left</span></button>
-              <button type="button" class="active">1</button>
-              <button type="button">2</button>
-              <button type="button">3</button>
-              <span style="padding: 0 0.25rem; color: var(--slate-400);">...</span>
-              <button type="button">12</button>
-              <button type="button"><span class="material-symbols-outlined">chevron_right</span></button>
             </div>
           </div>
         </div>
@@ -207,6 +144,11 @@
       </footer>
     </main>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

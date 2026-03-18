@@ -77,10 +77,6 @@
             <span class="material-symbols-outlined">menu</span>
           </button>
           <h2>Create New Batch</h2>
-          <div class="admin-search">
-            <span class="material-symbols-outlined">search</span>
-            <input type="text" placeholder="Search data, students..."/>
-          </div>
         </div>
         <div class="admin-header-right">
           <button class="admin-notification-btn" type="button">
@@ -94,7 +90,7 @@
               <p class="admin-user-role">Super Admin</p>
             </div>
             <div class="admin-avatar">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuANSiUVcYxL0jLdxrereejCg5JkpnZtQNwgBUInskICY7Ri-9d3vLOQ26TWrDaiPVsZGFsGR8K3ATi_EjRLKXi0nq9uOTEArP9957NxyrMg1jySGRFCML8BpsGZD8AwlXdWoD3vIq-7PLPWtRtR-7sJdHxMXUyhgbYRt5LRXEYO5zCgIol1TCsDSiPbMvMUL4J8qhrnGmRLXIBPbddp7nve_7IRj4Sp7TJ7cjQHvVpmblaJXuoQdV97vqy15v2vEkGV32OssTHGttc" alt="Profile"/>
+              <img src="mentor_6854607.png" alt="Profile"/>
             </div>
           </div>
         </div>
@@ -107,7 +103,7 @@
                 <h3>Batch Configuration</h3>
                 <p>Fill in the details to establish a new academic batch.</p>
               </div>
-              <form class="add-batch-form-body">
+              <form class="add-batch-form-body" id="addBatchForm">
                 <div class="add-batch-section">
                   <div class="add-batch-section-header">
                     <span class="add-batch-section-number">1</span>
@@ -116,30 +112,22 @@
                   <div class="add-batch-form-grid">
                     <div class="add-batch-field">
                       <label>Batch Name</label>
-                      <input class="add-batch-input" type="text" placeholder="e.g. Advanced Math 2024 - A"/>
+                      <input id="batchName" class="add-batch-input" type="text" placeholder="e.g. Advanced Math 2024 - A" required/>
                     </div>
                     <div class="add-batch-field">
                       <label>Subject/Course</label>
-                      <select class="add-batch-select">
-                        <option value="">Select a course</option>
-                        <option>Mathematics</option>
-                        <option>Physics</option>
-                        <option>Computer Science</option>
-                        <option>English Literature</option>
-                      </select>
+                      <input id="batchSubject" class="add-batch-input" type="text" placeholder="e.g. Mathematics, Physics, English…" required/>
                     </div>
                     <div class="add-batch-field">
                       <label>Assigned Teacher</label>
-                      <select class="add-batch-select">
-                        <option value="">Choose teacher</option>
-                        <option>Dr. Alan Turing</option>
-                        <option>Prof. Grace Hopper</option>
-                        <option>Mrs. Ada Lovelace</option>
+                      <select id="batchTeacher" class="add-batch-select">
+                        <option value="">Loading teachers…</option>
                       </select>
+                      <small style="color:var(--slate-400);margin-top:0.25rem;display:block">Add teachers first, then assign here.</small>
                     </div>
                     <div class="add-batch-field">
                       <label>Room Number</label>
-                      <input class="add-batch-input" type="text" placeholder="e.g. B-204"/>
+                      <input id="batchRoom" class="add-batch-input" type="text" placeholder="e.g. B-204"/>
                     </div>
                   </div>
                 </div>
@@ -186,14 +174,14 @@
                       <label>Start Time</label>
                       <div class="add-batch-time-wrapper">
                         <span class="material-symbols-outlined">schedule</span>
-                        <input class="add-batch-input" type="time"/>
+                        <input id="batchStartTime" class="add-batch-input" type="time"/>
                       </div>
                     </div>
                     <div class="add-batch-field">
                       <label>End Time</label>
                       <div class="add-batch-time-wrapper">
                         <span class="material-symbols-outlined">schedule</span>
-                        <input class="add-batch-input" type="time"/>
+                        <input id="batchEndTime" class="add-batch-input" type="time"/>
                       </div>
                     </div>
                   </div>
@@ -206,18 +194,18 @@
                   <div class="add-batch-form-grid cols-3">
                     <div class="add-batch-field">
                       <label>Max Students</label>
-                      <input class="add-batch-input" type="number" placeholder="e.g. 40"/>
+                      <input id="batchMaxStudents" class="add-batch-input" type="number" placeholder="e.g. 40"/>
                     </div>
                     <div class="add-batch-field">
-                      <label>Monthly Fee</label>
+                      <label>Monthly Fee (BDT)</label>
                       <div class="add-batch-currency-wrapper">
-                        <span class="add-batch-currency-symbol">$</span>
-                        <input class="add-batch-input" type="number" placeholder="0.00"/>
+                        <span class="add-batch-currency-symbol">৳</span>
+                        <input id="batchMonthlyFee" class="add-batch-input" type="number" placeholder="0.00"/>
                       </div>
                     </div>
                     <div class="add-batch-field">
                       <label>Status</label>
-                      <select class="add-batch-select">
+                      <select id="batchStatus" class="add-batch-select">
                         <option value="Active">Active</option>
                         <option value="Upcoming">Upcoming</option>
                         <option value="Pending">Pending</option>
@@ -239,6 +227,11 @@
       </footer>
     </main>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

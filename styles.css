@@ -45,6 +45,149 @@ body {
   min-height: 100vh;
 }
 
+/* Global toast notification */
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.toast {
+  min-width: 260px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-md);
+  font-size: 0.875rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: #0f172a;
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  animation: toast-slide-down 0.2s ease-out;
+  pointer-events: auto;
+}
+.toast.success {
+  background: #022c22;
+  color: #ecfdf3;
+  border-color: #4ade80;
+}
+.toast.error {
+  background: #450a0a;
+  color: #fee2e2;
+  border-color: #f87171;
+}
+.toast-info {
+  background: #0f172a;
+}
+.toast-icon {
+  margin-top: 0.1rem;
+}
+.toast-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+}
+@keyframes toast-slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Global confirmation modal */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 5.5rem 1rem 1rem;
+}
+.confirm-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 1rem;
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: confirm-pop 0.14s ease-out;
+}
+.confirm-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem 0.85rem;
+}
+.confirm-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: #fee2e2;
+  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.confirm-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+.confirm-message {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--slate-600);
+  line-height: 1.35;
+}
+.confirm-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem 1.1rem;
+  border-top: 1px solid var(--slate-100);
+  justify-content: flex-end;
+}
+.confirm-btn {
+  border: 1px solid var(--slate-200);
+  background: #fff;
+  color: var(--slate-700);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.confirm-btn:hover {
+  background: var(--slate-50);
+}
+.confirm-btn.danger {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
+}
+.confirm-btn.danger:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+@keyframes confirm-pop {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
@@ -176,11 +319,30 @@ body {
 
 .login-brand-footer {
   display: flex;
-  gap: 1.5rem;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   color: rgba(219, 234, 254, 0.7);
   font-size: 0.875rem;
   position: relative;
   z-index: 10;
+}
+
+.login-brand-footer span {
+  flex: 1 1 18rem;
+  min-width: 12rem;
+}
+
+.login-brand-footer a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .login-brand-footer {
+    gap: 0.5rem 1rem;
+  }
 }
 
 .login-brand-footer a:hover {
@@ -699,6 +861,96 @@ body {
   height: 0.5rem;
   background: var(--red-500);
   border-radius: 50%;
+}
+
+/* Notification dropdown */
+.admin-notif-dropdown {
+  position: fixed;
+  top: 4.25rem;
+  right: 1.25rem;
+  width: min(22rem, calc(100vw - 2rem));
+  background: #fff;
+  border: 1px solid var(--slate-200);
+  border-radius: 0.9rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.admin-notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.admin-notif-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--slate-800);
+}
+
+.admin-notif-close {
+  border: none;
+  background: none;
+  color: var(--slate-500);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+}
+.admin-notif-close:hover { background: var(--slate-100); }
+
+.admin-notif-list {
+  max-height: min(22rem, calc(100vh - 7rem));
+  overflow: auto;
+}
+
+.admin-notif-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: none;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+.admin-notif-item:hover { background: var(--slate-50); }
+
+.admin-notif-item .msg {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--slate-800);
+  line-height: 1.2;
+}
+.admin-notif-item .sub {
+  font-size: 0.78rem;
+  color: var(--slate-500);
+  margin-top: 0.25rem;
+}
+
+.admin-notif-pill {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  margin-top: 0.1rem;
+}
+.admin-notif-pill.high { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.admin-notif-pill.med  { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+.admin-notif-pill.low  { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+
+.admin-notif-empty {
+  padding: 1.2rem 1rem;
+  color: var(--slate-500);
+  font-size: 0.9rem;
 }
 
 .admin-header-divider {
@@ -1392,6 +1644,35 @@ a.student-list-student-cell:hover {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
+}
+
+/* Account Access: login toggle row */
+.add-student-login-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  margin-bottom: 1.25rem;
+}
+.add-student-login-toggle input[type="checkbox"] {
+  margin-top: 0.2rem;
+}
+.add-student-login-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.add-student-login-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--slate-800);
+}
+.add-student-login-hint {
+  font-size: 0.8rem;
+  color: var(--slate-500);
 }
 
 @media (min-width: 768px) {
@@ -5226,6 +5507,12 @@ a.student-list-student-cell:hover {
   }
 }
 
+@media (max-width: 640px) {
+  .batch-list-content {
+    padding: 0.5rem 0.25rem;
+  }
+}
+
 .batch-list-inner {
   max-width: 1200px;
   margin: 0 auto;
@@ -5359,8 +5646,21 @@ a.student-list-student-cell:hover {
   border-bottom: 1px solid var(--slate-100);
 }
 
-.batch-list-table tbody tr:hover {
+ .batch-list-table tbody tr:hover {
   background: rgba(248, 250, 252, 0.5);
+}
+
+/* Batch actions: always vertical, all screen sizes */
+.batch-list-table .batch-col-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+.batch-list-table .batch-col-actions .batch-list-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .batch-list-student-count {
@@ -5769,6 +6069,72 @@ a.student-list-student-cell:hover {
   color: var(--slate-500);
 }
 
+/* Present / Late / Absent radio group */
+.att-status-group {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.att-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  background: var(--slate-100);
+  color: var(--slate-500);
+  user-select: none;
+}
+.att-label input[type="radio"] {
+  display: none;
+}
+.att-label.present:has(input:checked) {
+  background: #dcfce7;
+  color: #16a34a;
+  border-color: #16a34a;
+}
+.att-label.late:has(input:checked) {
+  background: #fef3c7;
+  color: #d97706;
+  border-color: #d97706;
+}
+.att-label.absent:has(input:checked) {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #dc2626;
+}
+.att-label:hover {
+  background: var(--slate-200);
+}
+.att-label.present:hover { background: #dcfce7; color: #16a34a; }
+.att-label.late:hover    { background: #fef3c7; color: #d97706; }
+.att-label.absent:hover  { background: #fee2e2; color: #dc2626; }
+
+/* Load students button */
+.attendance-btn-load {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 1.25rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+.attendance-btn-load:hover { background: var(--primary-dark, #4f46e5); }
+
 .attendance-status-btns {
   display: flex;
   justify-content: center;
@@ -6108,6 +6474,12 @@ a.student-list-student-cell:hover {
   border-radius: 0.75rem 0.75rem 0 0;
 }
 
+@media (max-width: 640px) {
+  .duefees-main {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
 .duefees-title-row {
   display: flex;
   flex-wrap: wrap;
@@ -6192,23 +6564,29 @@ a.student-list-student-cell:hover {
 }
 
 .duefees-tab {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  padding: 0.75rem 0.25rem 0.5rem;
-  border-bottom: 2px solid transparent;
-  color: var(--slate-500);
+  justify-content: center;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--slate-600);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .duefees-tab:hover {
-  color: var(--slate-700);
+  background: var(--slate-100);
+  color: var(--slate-800);
 }
 
 .duefees-tab.active {
-  border-bottom-color: var(--primary);
+  background: var(--primary-light);
+  border-color: var(--primary);
   color: var(--primary);
 }
 
@@ -7215,11 +7593,21 @@ a.student-list-student-cell:hover {
     width: 100%;
   }
 
-  .duefees-table .duefees-col-month,
-  .duefees-table .duefees-col-payable,
-  .duefees-table .duefees-col-paid,
-  .duefees-table .duefees-col-due,
-  .duefees-table .duefees-col-status {
+  /* Default mobile: show all key columns for Due view */
+  .duefees-table:not(.paid-mode) .duefees-col-month,
+  .duefees-table:not(.paid-mode) .duefees-col-payable,
+  .duefees-table:not(.paid-mode) .duefees-col-paid,
+  .duefees-table:not(.paid-mode) .duefees-col-due,
+  .duefees-table:not(.paid-mode) .duefees-col-status {
+    display: none;
+  }
+
+  /* Paid tab on mobile: only show Name, Paid, Actions (hide others) */
+  .duefees-table.paid-mode .duefees-col-batch,
+  .duefees-table.paid-mode .duefees-col-month,
+  .duefees-table.paid-mode .duefees-col-payable,
+  .duefees-table.paid-mode .duefees-col-due,
+  .duefees-table.paid-mode .duefees-col-status {
     display: none;
   }
 
@@ -7470,6 +7858,14 @@ a.student-list-student-cell:hover {
     width: 100%;
   }
 
+  /* Extra-tight table padding on small screens so content has max width */
+  .batch-list-table th {
+    padding: 0.4rem 0.25rem;
+  }
+  .batch-list-table td {
+    padding: 0.5rem 0.25rem;
+  }
+
   .batch-list-table .batch-col-teacher,
   .batch-list-table .batch-col-days,
   .batch-list-table .batch-col-time,
@@ -7480,13 +7876,6 @@ a.student-list-student-cell:hover {
 
   .batch-list-table-wrapper:not(.batch-table-expanded) .batch-col-name {
     max-width: 45%;
-  }
-
-  .batch-list-table .batch-col-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.25rem;
   }
 
   .batch-list-table-wrapper.batch-table-expanded {
@@ -7510,12 +7899,6 @@ a.student-list-student-cell:hover {
   .batch-list-table-wrapper.batch-table-expanded .batch-col-count,
   .batch-list-table-wrapper.batch-table-expanded .batch-col-status {
     display: table-cell;
-  }
-
-  .batch-list-table-wrapper.batch-table-expanded .batch-col-actions {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
   }
 
   .batch-list-tabs {

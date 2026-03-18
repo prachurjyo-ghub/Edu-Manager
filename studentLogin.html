@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Login - EduManage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="login-page">
+  <div class="login-layout">
+    <div class="login-brand-panel">
+      <div class="login-brand-header">
+        <div class="login-logo-box">
+          <span class="material-symbols-outlined">school</span>
+        </div>
+        <h1 class="login-brand-title">EduManage</h1>
+      </div>
+      <div class="login-brand-content">
+        <div>
+          <h2 class="login-brand-heading">Student Portal</h2>
+          <p class="login-brand-text">Sign in with your provided email and password to access your profile, attendance, fees, results, and notices.
+          </p>
+        </div>
+        <div class="login-brand-illustration">
+          <img src="student.png" alt="Student portal illustration"/>
+        </div>
+      </div>
+      <div class="login-brand-footer">
+        <span>© 2026 EduManage System. All rights reserved. Developed by Golam Azizul Hakim</span>
+      </div>
+    </div>
+
+    <div class="login-form-panel">
+      <div class="login-form-container">
+        <div class="login-mobile-logo">
+          <span class="material-symbols-outlined">school</span>
+          <span>EduManage</span>
+        </div>
+        <div class="login-form-header">
+          <h2 class="login-form-title">Student Sign In</h2>
+          <p class="login-form-subtitle">Use your registered email and password</p>
+        </div>
+        <form class="login-form" id="studentLoginForm" action="#" method="post">
+          <div class="login-field-group">
+            <label for="studentLoginEmail">Email Address</label>
+            <div class="login-input-wrapper">
+              <span class="material-symbols-outlined">mail</span>
+              <input class="login-input" id="studentLoginEmail" name="email" type="email" placeholder="your@ahp.com" required/>
+            </div>
+          </div>
+          <div class="login-field-group">
+            <label for="studentLoginPassword">Password</label>
+            <div class="login-input-wrapper">
+              <span class="material-symbols-outlined">lock</span>
+              <input class="login-input" id="studentLoginPassword" name="password" type="password" placeholder="••••••••" required/>
+              <button class="login-password-toggle" type="button" aria-label="Toggle password visibility">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+            </div>
+          </div>
+          <p id="studentLoginError" style="display:none;background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;border-radius:0.5rem;padding:0.75rem 1rem;font-size:0.875rem;margin-bottom:0.5rem;"></p>
+          <button class="login-btn-submit" type="submit">Sign In</button>
+        </form>
+        <p class="login-footer">
+          <a href="index.html">Admin login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

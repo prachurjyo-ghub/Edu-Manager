@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Student | EduManage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="admindashboard.html" class="admin-sidebar-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;">
+          <h1 class="admin-sidebar-title">EduManage</h1>
+          <p class="admin-sidebar-subtitle">Admin Portal</p>
+        </a>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="admindashboard.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-nav-item active" href="studentlist.html">
+          <span class="material-symbols-outlined">group</span>
+          <span>Students</span>
+        </a>
+        <a class="admin-nav-item" href="batchlist.html">
+          <span class="material-symbols-outlined">layers</span>
+          <span>Batches</span>
+        </a>
+        <a class="admin-nav-item" href="attendance.html">
+          <span class="material-symbols-outlined">calendar_check</span>
+          <span>Attendance</span>
+        </a>
+        <a class="admin-nav-item" href="dewfeelist.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span>Fees</span>
+        </a>
+        <a class="admin-nav-item" href="exam.html">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span>Exams</span>
+        </a>
+        <a class="admin-nav-item" href="teacherlist.html">
+          <span class="material-symbols-outlined">badge</span>
+          <span>Teachers</span>
+        </a>
+        <a class="admin-nav-item" href="notice.html">
+          <span class="material-symbols-outlined">notifications</span>
+          <span>Notices</span>
+        </a>
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+        <a class="admin-nav-item" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    <div class="admin-mobile-overlay" id="adminMobileOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-mobile-menu-btn" type="button" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2>Add Student</h2>
+        </div>
+        <div class="admin-header-right">
+          <button class="admin-notification-btn" type="button">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="admin-notification-dot"></span>
+          </button>
+          <div class="admin-header-divider"></div>
+          <div class="admin-user">
+            <div class="admin-user-info">
+              <p class="admin-user-name">Alex Johnson</p>
+              <p class="admin-user-role">Super Admin</p>
+            </div>
+            <div class="admin-avatar">
+              <img src="mentor_6854607.png" alt="Admin user profile picture"/>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="admin-content">
+        <div class="add-student-main">
+          <div class="add-student-content">
+        <div>
+          <h1 class="add-student-title">Add New Student</h1>
+          <p class="add-student-subtitle">Register a new student into the institutional management system.</p>
+        </div>
+        <form id="addStudentForm">
+          <section class="add-student-section">
+            <div class="add-student-section-header">
+              <span class="material-symbols-outlined">person</span>
+              <h3>Personal Information</h3>
+            </div>
+            <div class="add-student-form-grid">
+              <label class="add-student-field">
+                <span>First Name</span>
+                <input id="studentFirstName" class="add-student-input" type="text" placeholder="e.g. John" required/>
+              </label>
+              <label class="add-student-field">
+                <span>Last Name</span>
+                <input id="studentLastName" class="add-student-input" type="text" placeholder="e.g. Doe" required/>
+              </label>
+              <label class="add-student-field">
+                <span>Guardian Name</span>
+                <input id="studentGuardianName" class="add-student-input" type="text" placeholder="Full name of parent/guardian"/>
+              </label>
+              <label class="add-student-field">
+                <span>Phone Number</span>
+                <input id="studentPhone" class="add-student-input" type="tel" placeholder="+880 1xxx-xxxxxx" required/>
+              </label>
+              <label class="add-student-field full-width">
+                <span>Home Address</span>
+                <textarea id="studentAddress" class="add-student-textarea" rows="2" placeholder="Street, City, State, ZIP"></textarea>
+              </label>
+            </div>
+          </section>
+          <section class="add-student-section">
+            <div class="add-student-section-header">
+              <span class="material-symbols-outlined">school</span>
+              <h3>Academic Information</h3>
+            </div>
+            <div class="add-student-form-grid">
+              <label class="add-student-field">
+                <span>Class / Level</span>
+                <select id="studentGrade" class="add-student-select">
+                  <option value="">Select Class/Level</option>
+                  <option value="Play">Play</option>
+                  <option value="Nursery">Nursery</option>
+                  <option value="KG">KG</option>
+                  <option value="1">Class 1</option>
+                  <option value="2">Class 2</option>
+                  <option value="3">Class 3</option>
+                  <option value="4">Class 4</option>
+                  <option value="5">Class 5</option>
+                  <option value="6">Class 6</option>
+                  <option value="7">Class 7</option>
+                  <option value="8">Class 8</option>
+                  <option value="9">Class 9</option>
+                  <option value="10">Class 10 (SSC)</option>
+                  <option value="11">Class 11 (HSC)</option>
+                  <option value="12">Class 12 (HSC)</option>
+                  <option value="Degree">Other</option>
+                </select>
+              </label>
+              <label class="add-student-field">
+                <span>Admission Date</span>
+                <input id="studentAdmissionDate" class="add-student-input" type="date" required/>
+              </label>
+              <label class="add-student-field full-width">
+                <span>Assigned Batch</span>
+                <select id="studentBatch" class="add-student-select" required>
+                  <option value="">Loading batches…</option>
+                </select>
+                <small style="color:var(--slate-400);margin-top:0.25rem;display:block">Create batches first, then assign here.</small>
+              </label>
+              <label class="add-student-field">
+                <span>Monthly Fee (BDT)</span>
+                <div class="add-student-currency-wrapper">
+                  <span class="currency-symbol">৳</span>
+                  <input id="studentMonthlyFee" class="add-student-input" type="number" placeholder="0.00"/>
+                </div>
+                <small style="color:var(--slate-400);margin-top:0.25rem;display:block">Auto-filled from batch. Adjust if needed.</small>
+              </label>
+            </div>
+          </section>
+          <section class="add-student-section">
+            <div class="add-student-section-header">
+              <span class="material-symbols-outlined">lock</span>
+              <h3>Account Access</h3>
+            </div>
+            <p class="add-student-section-hint" style="color:var(--slate-500);font-size:0.875rem;margin-bottom:1rem;">Allow this student to log in and view their portal.</p>
+
+            <div class="add-student-login-toggle">
+              <input type="checkbox" id="studentLoginEnabled" class="add-student-input" style="width:auto;"/>
+              <div class="add-student-login-toggle-text">
+                <span class="add-student-login-label">Enable student login</span>
+                <span class="add-student-login-hint">When enabled, the student can sign in using the email and password below.</span>
+              </div>
+            </div>
+
+            <div class="add-student-form-grid">
+              <label class="add-student-field">
+                <span>Email Address</span>
+                <input id="studentEmail" class="add-student-input" type="email" placeholder="student@example.com"/>
+              </label>
+              <label class="add-student-field">
+                <span>Password</span>
+                <div class="add-student-password-wrapper">
+                  <input id="studentPassword" class="add-student-input" type="password" placeholder="••••••••" minlength="6"/>
+                  <button class="visibility-btn" type="button" aria-label="Show password">
+                    <span class="material-symbols-outlined">visibility</span>
+                  </button>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-top:0.35rem;flex-wrap:wrap;">
+                  <small style="color:var(--slate-400);display:block">Min 6 characters. For security, existing passwords can’t be viewed—enter a new one to reset.</small>
+                  <button type="button" id="studentGeneratePassword" class="confirm-btn" style="padding:0.45rem 0.75rem;border-radius:0.6rem;">
+                    <span class="material-symbols-outlined" style="font-size:18px;">autorenew</span>
+                    Generate
+                  </button>
+                </div>
+              </label>
+            </div>
+          </section>
+          <div class="add-student-actions">
+            <a href="studentlist.html" class="add-student-btn add-student-btn-cancel" style="text-decoration: none; text-align: center;">Cancel</a>
+            <button class="add-student-btn add-student-btn-save" type="submit">
+              <span class="material-symbols-outlined">save</span>
+              Save Student
+            </button>
+          </div>
+        </form>
+          </div>
+        </div>
+      </div>
+      <footer class="add-student-footer">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

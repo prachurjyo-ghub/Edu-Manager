@@ -77,10 +77,6 @@
             <span class="material-symbols-outlined">menu</span>
           </button>
           <h2>Create New Exam</h2>
-          <div class="admin-search">
-            <span class="material-symbols-outlined">search</span>
-            <input type="text" placeholder="Search..."/>
-          </div>
         </div>
         <div class="admin-header-right">
           <button class="admin-notification-btn" type="button">
@@ -94,7 +90,7 @@
               <p class="admin-user-role">Super Admin</p>
             </div>
             <div class="admin-avatar">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRWOQ8-b88J-YkyIkDvStCE3Jsw9ppLXkl5Ylbk2nm86W_tM8rRbElx9jEpGghK7Qvee7iHA90-biGyGJy69Ph0XJ6zyn4QUK7Fdu1ShSfjlFdOIVpXccl3wbuFjm_9LNL-4PtDqr-ucRTOv1Ee2_Rr7z471kuew-q_0f802jlAH53wSeuyNYe-HpoYNC4dP5-jQ7P0OYxWX5SwQSZXn8NJm_ZuLXbIuk_ID0KEHLGrFtvrsx4Gz0Lzg5JmGu1a1pk3_zPDcS6rCs" alt="Profile"/>
+              <img src="mentor_6854607.png" alt="Profile"/>
             </div>
           </div>
         </div>
@@ -105,26 +101,24 @@
             <h1 class="create-exam-title">Create New Exam</h1>
             <p class="create-exam-subtitle">Fill in the technical and logistical details to schedule a new examination.</p>
             <div class="create-exam-form-card">
-              <form class="create-exam-form">
+              <form class="create-exam-form" id="createExamForm">
                 <section class="create-exam-section">
                   <h3>Basic Information</h3>
                   <div class="create-exam-form-grid">
                     <div class="create-exam-field full-width">
                       <label>Exam Name</label>
-                      <input class="create-exam-input" type="text" placeholder="e.g. Mid-term Physics Assessment 2024"/>
+                      <input id="examName" class="create-exam-input" type="text" placeholder="e.g. Mid-term Physics Assessment 2024" required/>
                     </div>
                     <div class="create-exam-field">
                       <label>Select Batch</label>
-                      <select class="create-exam-select">
-                        <option>Grade 10 - Section A</option>
-                        <option>Grade 10 - Section B</option>
-                        <option>Grade 11 - Science</option>
-                        <option>Grade 12 - Commerce</option>
+                      <select id="examBatch" class="create-exam-select">
+                        <option value="">Loading batches…</option>
                       </select>
                     </div>
                     <div class="create-exam-field">
                       <label>Select Subject</label>
-                      <select class="create-exam-select">
+                      <select id="examSubject" class="create-exam-select">
+                        <option value="">Select Subject</option>
                         <option>Mathematics</option>
                         <option>Physics</option>
                         <option>Chemistry</option>
@@ -139,15 +133,15 @@
                   <div class="create-exam-form-grid cols-3">
                     <div class="create-exam-field">
                       <label>Exam Date</label>
-                      <input class="create-exam-input" type="date"/>
+                      <input id="examDate" class="create-exam-input" type="date"/>
                     </div>
                     <div class="create-exam-field">
                       <label>Start Time</label>
-                      <input class="create-exam-input" type="time"/>
+                      <input id="examStartTime" class="create-exam-input" type="time"/>
                     </div>
                     <div class="create-exam-field">
                       <label>End Time</label>
-                      <input class="create-exam-input" type="time"/>
+                      <input id="examEndTime" class="create-exam-input" type="time"/>
                     </div>
                   </div>
                 </section>
@@ -158,14 +152,14 @@
                     <div class="create-exam-field">
                       <label>Full Marks</label>
                       <div style="position: relative;">
-                        <input class="create-exam-input" type="number" placeholder="100"/>
+                        <input id="examFullMarks" class="create-exam-input" type="number" placeholder="100"/>
                         <span style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--slate-400); font-size: 0.75rem; font-weight: 700;">PTS</span>
                       </div>
                     </div>
                     <div class="create-exam-field">
                       <label>Pass Marks</label>
                       <div style="position: relative;">
-                        <input class="create-exam-input" type="number" placeholder="35"/>
+                        <input id="examPassMarks" class="create-exam-input" type="number" placeholder="35"/>
                         <span style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--slate-400); font-size: 0.75rem; font-weight: 700;">PTS</span>
                       </div>
                     </div>
@@ -176,7 +170,7 @@
                   <h3>Exam Guidelines</h3>
                   <div class="create-exam-field full-width">
                     <label>Instructions for Students</label>
-                    <textarea class="create-exam-textarea" rows="4" placeholder="Enter rules, allowed materials, and special instructions here..."></textarea>
+                    <textarea id="examInstructions" class="create-exam-textarea" rows="4" placeholder="Enter rules, allowed materials, and special instructions here..."></textarea>
                   </div>
                 </section>
                 <div class="create-exam-form-actions">
@@ -210,6 +204,11 @@
       </footer>
     </main>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

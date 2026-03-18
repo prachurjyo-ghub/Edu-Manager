@@ -77,10 +77,6 @@
             <span class="material-symbols-outlined">menu</span>
           </button>
           <h2>Add New Teacher</h2>
-          <div class="admin-search">
-            <span class="material-symbols-outlined">search</span>
-            <input type="text" placeholder="Quick search..."/>
-          </div>
         </div>
         <div class="admin-header-right">
           <button class="admin-notification-btn" type="button">
@@ -94,7 +90,7 @@
               <p class="admin-user-role">Super Admin</p>
             </div>
             <div class="admin-avatar">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnUdyH2M97O5XANyz9JOaXmoqxifrhdGQafw6fI3kUoUNS06eVRsvoe_hwrThjAi44t0dNt-BJ5pbbGfk551QCciqMZewita0p2IhuiOv0HvcnOWNbH-Q-xxe8uWLcZ-YoiCKA8JUpRj_50vFm-rbCyfQzzt7RXNcElHOOoXlr04C8gY2aDd8rafLrBt8i2E880h8q8KXd2HRxSef3NOwldVAjcKghIiDqSPs4nFB8lb1SLIOBTHgXu3VOfdGkOsNscTr-k4Ydqf8" alt="Profile"/>
+              <img src="mentor_6854607.png" alt="Profile"/>
             </div>
           </div>
         </div>
@@ -112,7 +108,7 @@
                 <button class="add-teacher-btn-save" type="button">Save Teacher Profile</button>
               </div>
             </div>
-            <form>
+            <form id="addTeacherForm">
               <section class="add-teacher-section">
                 <div class="add-teacher-section-header">
                   <h2>Personal Information</h2>
@@ -131,16 +127,16 @@
                     </div>
                     <div class="add-teacher-field">
                       <label>Full Name</label>
-                      <input class="add-teacher-input" type="text" placeholder="e.g. Dr. Sarah Jenkins"/>
+                      <input id="teacherName" class="add-teacher-input" type="text" placeholder="e.g. Dr. Sarah Jenkins" required/>
                     </div>
                     <div class="add-teacher-field">
                       <label>Date of Birth</label>
-                      <input class="add-teacher-input" type="date"/>
+                      <input id="teacherDob" class="add-teacher-input" type="date"/>
                     </div>
                     <div class="add-teacher-field">
                       <label>Gender</label>
-                      <select class="add-teacher-select">
-                        <option>Select Gender</option>
+                      <select id="teacherGender" class="add-teacher-select">
+                        <option value="">Select Gender</option>
                         <option>Male</option>
                         <option>Female</option>
                         <option>Other</option>
@@ -148,15 +144,15 @@
                     </div>
                     <div class="add-teacher-field">
                       <label>Phone Number</label>
-                      <input class="add-teacher-input" type="tel" placeholder="+1 (555) 000-0000"/>
+                      <input id="teacherPhone" class="add-teacher-input" type="tel" placeholder="+880 1xxx-xxxxxx"/>
                     </div>
                     <div class="add-teacher-field">
                       <label>Email Address</label>
-                      <input class="add-teacher-input" type="email" placeholder="sarah.jenkins@school.edu"/>
+                      <input id="teacherEmail" class="add-teacher-input" type="email" placeholder="sarah.jenkins@school.edu"/>
                     </div>
                     <div class="add-teacher-field full-width">
                       <label>Home Address</label>
-                      <textarea class="add-teacher-textarea" rows="2" placeholder="Street, City, State, Zip Code"></textarea>
+                      <textarea id="teacherAddress" class="add-teacher-textarea" rows="2" placeholder="Street, City, State, Zip Code"></textarea>
                     </div>
                   </div>
                 </div>
@@ -169,25 +165,25 @@
                   <div class="add-teacher-form-grid">
                     <div class="add-teacher-field">
                       <label>Subject / Specialization</label>
-                      <input class="add-teacher-input" type="text" placeholder="e.g. Advanced Mathematics"/>
+                      <input id="teacherSubject" class="add-teacher-input" type="text" placeholder="e.g. Advanced Mathematics"/>
                     </div>
                     <div class="add-teacher-field">
                       <label>Education / Qualification</label>
-                      <input class="add-teacher-input" type="text" placeholder="e.g. Master's in Applied Physics"/>
+                      <input id="teacherQualification" class="add-teacher-input" type="text" placeholder="e.g. Master's in Applied Physics"/>
                     </div>
                     <div class="add-teacher-field">
                       <label>Experience (Years)</label>
-                      <input class="add-teacher-input" type="number" placeholder="5"/>
+                      <input id="teacherExperience" class="add-teacher-input" type="number" placeholder="5"/>
                     </div>
                     <div class="add-teacher-field">
                       <label>Joining Date</label>
-                      <input class="add-teacher-input" type="date"/>
+                      <input id="teacherJoinDate" class="add-teacher-input" type="date"/>
                     </div>
                     <div class="add-teacher-field">
-                      <label>Annual Salary (USD)</label>
+                      <label>Annual Salary (BDT)</label>
                       <div class="add-teacher-currency-wrapper">
-                        <span class="add-teacher-currency-symbol">$</span>
-                        <input class="add-teacher-input" type="text" placeholder="65,000"/>
+                        <span class="add-teacher-currency-symbol">৳</span>
+                        <input id="teacherSalary" class="add-teacher-input" type="text" placeholder="65,000"/>
                       </div>
                     </div>
                   </div>
@@ -203,13 +199,13 @@
                       <label>Username</label>
                       <div class="add-teacher-username-wrapper">
                         <span class="add-teacher-username-prefix">@</span>
-                        <input class="add-teacher-input add-teacher-username-input" type="text" placeholder="username"/>
+                        <input id="teacherUsername" class="add-teacher-input add-teacher-username-input" type="text" placeholder="username"/>
                       </div>
                     </div>
                     <div class="add-teacher-field">
                       <label>Password</label>
                       <div class="add-teacher-password-wrapper">
-                        <input class="add-teacher-input" type="password" placeholder="••••••••"/>
+                        <input id="teacherPassword" class="add-teacher-input" type="password" placeholder="••••••••"/>
                         <button class="visibility-btn" type="button">
                           <span class="material-symbols-outlined">visibility</span>
                         </button>
@@ -232,6 +228,11 @@
       </footer>
     </main>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

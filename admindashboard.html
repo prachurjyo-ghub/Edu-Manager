@@ -54,10 +54,6 @@
           <span class="material-symbols-outlined">notifications</span>
           <span>Notices</span>
         </a>
-        <a class="admin-nav-item" href="#">
-          <span class="material-symbols-outlined">bar_chart</span>
-          <span>Reports</span>
-        </a>
       </nav>
       <div class="admin-sidebar-footer">
         <a class="admin-nav-item" href="#">
@@ -81,10 +77,6 @@
             <span class="material-symbols-outlined">menu</span>
           </button>
           <h2>Dashboard</h2>
-          <div class="admin-search">
-            <span class="material-symbols-outlined">search</span>
-            <input type="text" placeholder="Search students, batches..."/>
-          </div>
         </div>
         <div class="admin-header-right">
           <button class="admin-notification-btn">
@@ -98,7 +90,7 @@
               <p class="admin-user-role">Super Admin</p>
             </div>
             <div class="admin-avatar">
-              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjXiUKVp8aTRYedZqRGBEnQVkBH0atFoa6WMJiBF8eC2p1mO4P79yc7WczLkDTWa2JJfugPzeWNN3Q-MIPYDyGnuiahOU41xBSxUZolHgNczUoCFJsVNH8SUq9O4JxxcpcfyiqhDjhvnXSfhVdmb3bJeXsUikqNao_N-L0IoC7O_-DxTtWMHp9MJJsN4X58RTzO_CxaMJjweigHGmhHojGh09INN7N32JLERzMG2WPjvvALyEyJY-FRLxvOiCH_i7XLmK4SH8US7I" alt="Admin user profile picture"/>
+              <img src="mentor_6854607.png" alt="Admin user profile picture"/>
             </div>
           </div>
         </div>
@@ -115,7 +107,7 @@
               <span class="admin-stat-badge green">+12%</span>
             </div>
             <p class="admin-stat-label">Total Students</p>
-            <h3 class="admin-stat-value">1,250</h3>
+            <h3 class="admin-stat-value" id="statTotalStudents">—</h3>
           </div>
           <div class="admin-stat-card">
             <div class="admin-stat-header">
@@ -125,17 +117,17 @@
               <span class="admin-stat-badge slate">Active</span>
             </div>
             <p class="admin-stat-label">Active Batches</p>
-            <h3 class="admin-stat-value">45</h3>
+            <h3 class="admin-stat-value" id="statActiveBatches">—</h3>
           </div>
           <div class="admin-stat-card">
             <div class="admin-stat-header">
               <div class="admin-stat-icon amber">
                 <span class="material-symbols-outlined">how_to_reg</span>
               </div>
-              <span class="admin-stat-badge green">92%</span>
+              <span class="admin-stat-badge green">Live</span>
             </div>
             <p class="admin-stat-label">Today's Attendance</p>
-            <h3 class="admin-stat-value">1,150</h3>
+            <h3 class="admin-stat-value" id="statTodayAttendance">—</h3>
           </div>
           <div class="admin-stat-card">
             <div class="admin-stat-header">
@@ -145,7 +137,7 @@
               <span class="admin-stat-badge red">Pending</span>
             </div>
             <p class="admin-stat-label">Fees Due</p>
-            <h3 class="admin-stat-value">$8,500</h3>
+            <h3 class="admin-stat-value" id="statFeesDue">—</h3>
           </div>
         </div>
 
@@ -173,10 +165,10 @@
               <span class="material-symbols-outlined">campaign</span>
               <span class="admin-action-label">Post Notice</span>
             </a>
-            <button class="admin-action-btn secondary">
-              <span class="material-symbols-outlined">download</span>
-              <span class="admin-action-label">Report</span>
-            </button>
+            <a href="exam.html" class="admin-action-btn secondary" style="text-decoration: none; color: inherit;">
+              <span class="material-symbols-outlined">history_edu</span>
+              <span class="admin-action-label">Exams</span>
+            </a>
           </div>
         </section>
 
@@ -197,59 +189,8 @@
                     <th>Status</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <a href="studentPortal.html" class="admin-student-cell" style="text-decoration: none; color: inherit;">
-                        <div class="admin-student-avatar">
-                          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwkxx0QZN21BzyOZjbNvnKGo_gDxbEFrrG1ZOl399DG4qJinUc2Fn9oryzg8kDWNWl8oceWbFXLagAdpCXIIMYIXhhyS1ICtHuQVkM-lIW9tA9UjB-Xvks2ujz15YivE6KeHt61Z1piqG-U6YmXHnXHvASVKkAUsBOvL6YTaYq9E_DscV-8stneWOP4cnHARDVOojIgNqN7eOEcHBA7fe3qPSqt4nNQ_9vh71lCwvAPW6xO8qrdRtsmFRwnOKTDVSc9JyvtB6IEPk" alt="Student Liam portrait"/>
-                        </div>
-                        <span class="admin-student-name">Liam Smith</span>
-                      </a>
-                    </td>
-                    <td>Advanced Mathematics B1</td>
-                    <td>Oct 24, 2023</td>
-                    <td><span class="admin-status-badge active">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <a href="studentPortal.html" class="admin-student-cell" style="text-decoration: none; color: inherit;">
-                        <div class="admin-student-avatar">
-                          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX-uoPtkruySCES0OXN8Nc_9WsrHy8ZQeE6ukGqdl7qjAGlR3UoSVVGKWDRfgBupwJ4Fo6fG0O4LTz6rstYVc8Ue-1T-iReVxMq1rH6H2NM5Rm0UUUqq4ULei7BEIihV2kMhM1T8LqtwZZDWwnU_zsbDv1zMwsGpNmZNnikept3b7g-lcYuLqdDBYl_P5q4zTSCnMa_LGPVggoEY642gKbRyBGApwgjVsU9Ly93Ql2OcLFRaruneik7ETwcCnhz6AVkgMU4FBp7SM" alt="Student Sophia portrait"/>
-                        </div>
-                        <span class="admin-student-name">Sophia Chen</span>
-                      </a>
-                    </td>
-                    <td>Physics Core A2</td>
-                    <td>Oct 23, 2023</td>
-                    <td><span class="admin-status-badge active">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <a href="studentPortal.html" class="admin-student-cell" style="text-decoration: none; color: inherit;">
-                        <div class="admin-student-avatar">
-                          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyEYlAlhfMXoVMVYpWfk4xWWY3bEMjpdJs7dM0yeoNTzk7qS5Zh0KlcGMS26MDawXbUx0qeahDaLK4nJ-BEioAbTiCBvO4yCx3Dt8h14q9-yBgXbiLSG4Df7uP_cRYUFi-KEtXrfGo9GyeFK5SJxRiOTBg0qWHfrKzrveHJli1NU--pMFhE1QQUBzcvM0dk4H1uGUMnZRGWDt3pQ2dpplL1V5zBAN2MCYoNnkagTkliaOpHdPB5P0iYRg5JJoflW7RvN6AnRgyZNs" alt="Student Noah portrait"/>
-                        </div>
-                        <span class="admin-student-name">Noah Williams</span>
-                      </a>
-                    </td>
-                    <td>Chemistry Basic C4</td>
-                    <td>Oct 22, 2023</td>
-                    <td><span class="admin-status-badge pending">Pending</span></td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <a href="studentPortal.html" class="admin-student-cell" style="text-decoration: none; color: inherit;">
-                        <div class="admin-student-avatar">
-                          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7fC6UjFXaBdlV7SHdgcw4F1SZvVXnR2mPzhctPTYj_7TUPDuxqeQ5Ah6u35Zxd9VwrPoWSbyrK-6yXQyicqLzWBrtuzTKV6itTpCov97oifx_YENc_kCXrhO091FelggwS1ZkhX3k51rSxW9-baZzAkWNWxrR8PXNAbNK5f7oe-AmImz2fcLtsmdPbSFCJ4NiGHCTPXFmFxeETBwpn6znENyVxbh2db_tE-6LlLsv6FecS9T6fLe1hC9dVxExz-P-YFi0SBX1y1A" alt="Student Ava portrait"/>
-                        </div>
-                        <span class="admin-student-name">Ava Martinez</span>
-                      </a>
-                    </td>
-                    <td>English Literature E1</td>
-                    <td>Oct 21, 2023</td>
-                    <td><span class="admin-status-badge active">Active</span></td>
-                  </tr>
+                <tbody id="recentStudentsBody">
+                  <tr><td colspan="4" style="text-align:center;padding:1.5rem;color:var(--slate-400)">Loading…</td></tr>
                 </tbody>
               </table>
             </div>
@@ -260,52 +201,13 @@
             <div class="admin-exams-header">
               <h4>Upcoming Exams</h4>
             </div>
-            <div class="admin-exams-list">
-              <div class="admin-exam-item">
-                <div class="admin-exam-date primary">
-                  <span class="month">OCT</span>
-                  <span class="day">28</span>
-                </div>
-                <div class="admin-exam-info">
-                  <h5>Mid-Term Assessment</h5>
-                  <p class="admin-exam-meta">Mathematics Advanced • 10:00 AM</p>
-                  <div class="admin-exam-students">
-                    <span class="material-symbols-outlined">group</span>
-                    <span>120 Students</span>
-                  </div>
-                </div>
-              </div>
-              <div class="admin-exam-item">
-                <div class="admin-exam-date purple">
-                  <span class="month">NOV</span>
-                  <span class="day">02</span>
-                </div>
-                <div class="admin-exam-info">
-                  <h5>Unit Test: Organic Chemistry</h5>
-                  <p class="admin-exam-meta">Chemistry B1 • 02:00 PM</p>
-                  <div class="admin-exam-students">
-                    <span class="material-symbols-outlined">group</span>
-                    <span>85 Students</span>
-                  </div>
-                </div>
-              </div>
-              <div class="admin-exam-item">
-                <div class="admin-exam-date amber">
-                  <span class="month">NOV</span>
-                  <span class="day">05</span>
-                </div>
-                <div class="admin-exam-info">
-                  <h5>Mock Exam: General Physics</h5>
-                  <p class="admin-exam-meta">Physics Core • 09:30 AM</p>
-                  <div class="admin-exam-students">
-                    <span class="material-symbols-outlined">group</span>
-                    <span>150 Students</span>
-                  </div>
-                </div>
-              </div>
+            <div class="admin-exams-list" id="upcomingExamsList">
+              <p style="color:var(--slate-400);font-size:0.875rem;">Loading upcoming exams…</p>
             </div>
             <div class="admin-exams-footer">
-              <button type="button">View Exam Schedule</button>
+              <a href="exam.html" style="text-decoration:none;">
+                <button type="button">View Exam Schedule</button>
+              </a>
             </div>
           </div>
         </div>
@@ -315,6 +217,11 @@
       </footer>
     </main>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

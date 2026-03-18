@@ -8,105 +8,14 @@ var EduManage = EduManage || {};
   'use strict';
 
   /**
-   * Attendance Page - Mark Present (checked) or Absent (unchecked)
+   * Attendance Page — handled by firebase.js (handleAttendancePage)
    */
-  EduManage.attendance = {
-    init: function() {
-      var self = this;
-      var tableBody = document.getElementById('attendanceTableBody');
-      var markAllBtn = document.getElementById('markAllPresent');
-      var saveBtn = document.getElementById('saveAttendance');
-
-      if (tableBody) {
-        tableBody.addEventListener('change', function(e) {
-          var checkbox = e.target.closest('.attendance-present-checkbox');
-          if (checkbox) {
-            self.updateSummary();
-          }
-        });
-      }
-
-      if (markAllBtn) {
-        markAllBtn.addEventListener('click', function() {
-          self.markAllPresent();
-        });
-      }
-
-      if (saveBtn) {
-        saveBtn.addEventListener('click', function() {
-          self.saveAttendance();
-        });
-      }
-
-      this.updateSummary();
-    },
-
-    markAllPresent: function() {
-      var tableBody = document.getElementById('attendanceTableBody');
-      if (!tableBody) return;
-
-      var checkboxes = tableBody.querySelectorAll('.attendance-present-checkbox');
-      checkboxes.forEach(function(cb) {
-        cb.checked = true;
-      });
-
-      this.updateSummary();
-    },
-
-    updateSummary: function() {
-      var tableBody = document.getElementById('attendanceTableBody');
-      if (!tableBody) return;
-
-      var present = 0, absent = 0;
-      var checkboxes = tableBody.querySelectorAll('.attendance-present-checkbox');
-
-      checkboxes.forEach(function(cb) {
-        if (cb.checked) present++;
-        else absent++;
-      });
-
-      var presentEl = document.getElementById('presentCount');
-      var absentEl = document.getElementById('absentCount');
-
-      if (presentEl) presentEl.textContent = present;
-      if (absentEl) absentEl.textContent = absent;
-    },
-
-    saveAttendance: function() {
-      alert('Attendance saved successfully! (Demo - no backend)');
-    }
-  };
+  EduManage.attendance = { init: function() {} };
 
   /**
-   * Fee Collection Page
+   * Fee Collection Page — handled by firebase.js (handleFeeForm)
    */
-  EduManage.fee = {
-    init: function() {
-      var form = document.getElementById('feeForm');
-      var receiptBtn = document.getElementById('generateReceipt');
-
-      if (form) {
-        form.addEventListener('submit', function(e) {
-          e.preventDefault();
-          EduManage.fee.savePayment();
-        });
-      }
-
-      if (receiptBtn) {
-        receiptBtn.addEventListener('click', function() {
-          this.generateReceipt();
-        }.bind(this));
-      }
-    },
-
-    savePayment: function() {
-      alert('Payment saved successfully! (Demo - no backend)');
-    },
-
-    generateReceipt: function() {
-      alert('Receipt generated! (Demo - no backend)');
-    }
-  };
+  EduManage.fee = { init: function() {} };
 
   /**
    * Batch list - tabs filter toggle on mobile
@@ -347,6 +256,33 @@ var EduManage = EduManage || {};
             if (icon) icon.textContent = 'visibility';
           }
         });
+        });
+      }
+
+      // Admin helper: generate a new student portal password (shown once in the field)
+      var genBtn = document.getElementById('studentGeneratePassword');
+      var pwdEl = document.getElementById('studentPassword');
+      if (genBtn && pwdEl) {
+        genBtn.addEventListener('click', function() {
+          function randChar(n) {
+            var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+            return chars[n % chars.length];
+          }
+          var bytes = new Uint8Array(10);
+          if (window.crypto && window.crypto.getRandomValues) {
+            window.crypto.getRandomValues(bytes);
+          } else {
+            for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+          }
+          var out = '';
+          for (var j = 0; j < bytes.length; j++) out += randChar(bytes[j]);
+          pwdEl.value = out;
+          // If field was hidden, keep it readable for the admin to copy
+          pwdEl.type = 'text';
+          var icon = document.querySelector('.add-student-password-wrapper .visibility-btn .material-symbols-outlined');
+          if (icon) icon.textContent = 'visibility_off';
+          pwdEl.focus();
+          pwdEl.select();
         });
       }
     }

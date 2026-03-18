@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduManage - Attendance Marking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="admindashboard.html" class="admin-sidebar-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;">
+          <h1 class="admin-sidebar-title">EduManage</h1>
+          <p class="admin-sidebar-subtitle">Admin Portal</p>
+        </a>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="admindashboard.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-nav-item" href="studentlist.html">
+          <span class="material-symbols-outlined">group</span>
+          <span>Students</span>
+        </a>
+        <a class="admin-nav-item" href="batchlist.html">
+          <span class="material-symbols-outlined">layers</span>
+          <span>Batches</span>
+        </a>
+        <a class="admin-nav-item active" href="attendance.html">
+          <span class="material-symbols-outlined">calendar_check</span>
+          <span>Attendance</span>
+        </a>
+        <a class="admin-nav-item" href="dewfeelist.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span>Fees</span>
+        </a>
+        <a class="admin-nav-item" href="exam.html">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span>Exams</span>
+        </a>
+        <a class="admin-nav-item" href="teacherlist.html">
+          <span class="material-symbols-outlined">badge</span>
+          <span>Teachers</span>
+        </a>
+        <a class="admin-nav-item" href="notice.html">
+          <span class="material-symbols-outlined">notifications</span>
+          <span>Notices</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+        <a class="admin-nav-item" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    <div class="admin-mobile-overlay" id="adminMobileOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-mobile-menu-btn" type="button" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2>Attendance</h2>
+          <div class="admin-search">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Search students, batches..."/>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <button class="admin-notification-btn" type="button">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="admin-notification-dot"></span>
+          </button>
+          <div class="admin-header-divider"></div>
+          <div class="admin-user">
+            <div class="admin-user-info">
+              <p class="admin-user-name">Alex Johnson</p>
+              <p class="admin-user-role">Super Admin</p>
+            </div>
+            <div class="admin-avatar">
+              <img src="mentor_6854607.png" alt="Admin user profile picture"/>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="admin-content">
+        <div class="attendance-main">
+          <div class="attendance-content">
+            <div class="attendance-title-row">
+              <div>
+                <h1 class="attendance-title">Mark Attendance</h1>
+                <p class="attendance-subtitle">Select batch and manage student daily logs</p>
+              </div>
+              <button class="attendance-btn-mark-all" type="button" id="markAllPresent">
+            <span class="material-symbols-outlined">done_all</span>
+            Mark All Present
+              </button>
+            </div>
+            <div class="attendance-selectors">
+              <div class="attendance-field">
+                <label>Select Batch</label>
+            <div class="attendance-select-wrapper">
+              <select class="attendance-select" id="batchSelect">
+                <option value="">Loading batches…</option>
+              </select>
+              <span class="material-symbols-outlined">expand_more</span>
+            </div>
+          </div>
+          <div class="attendance-field">
+            <label>Select Date</label>
+            <input class="attendance-input" type="date" id="dateSelect"/>
+          </div>
+          <div class="attendance-field" style="display:flex;align-items:flex-end;">
+            <button class="attendance-btn-mark-all" type="button" id="loadStudentsBtn" style="background:var(--primary);color:#fff;">
+              <span class="material-symbols-outlined">group</span>
+              Load Students
+            </button>
+          </div>
+        </div>
+        <div class="attendance-table-card">
+          <div class="attendance-table-wrapper">
+            <table class="attendance-table">
+              <thead>
+                <tr>
+                  <th>Roll No</th>
+                  <th>Student Name</th>
+                  <th class="text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody">
+                <tr>
+                  <td colspan="3" style="text-align:center;padding:2rem;color:var(--slate-400)">
+                    <span class="material-symbols-outlined" style="font-size:2.5rem;display:block;margin-bottom:0.5rem">groups</span>
+                    Select a batch and date, then click <strong>Load Students</strong>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="attendance-footer">
+          <div class="attendance-summary">
+            <span class="attendance-summary-label">Current Summary</span>
+            <div class="attendance-summary-items">
+              <div class="attendance-summary-item">
+                <div class="attendance-summary-dot green"></div>
+                <span>Present: <strong id="presentCount">0</strong></span>
+              </div>
+              <div class="attendance-summary-item">
+                <div class="attendance-summary-dot" style="background:#f59e0b"></div>
+                <span>Late: <strong id="lateCount">0</strong></span>
+              </div>
+              <div class="attendance-summary-item">
+                <div class="attendance-summary-dot red"></div>
+                <span>Absent: <strong id="absentCount">0</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="attendance-footer-btns">
+            <a href="admindashboard.html" class="attendance-btn-cancel" style="text-decoration: none; text-align: center;">Cancel</a>
+            <button class="attendance-btn-save" type="button" id="saveAttendance">
+              <span class="material-symbols-outlined">save</span>
+              Save Attendance
+            </button>
+          </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <footer class="add-student-footer">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

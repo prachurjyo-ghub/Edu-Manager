@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coaching Center Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="admindashboard.html" class="admin-sidebar-logo" style="text-decoration: none; color: white;">
+          <span class="material-symbols-outlined">school</span>
+        </a>
+        <a href="admindashboard.html" style="text-decoration: none; color: inherit;">
+          <h1 class="admin-sidebar-title">EduManage</h1>
+          <p class="admin-sidebar-subtitle">Admin Portal</p>
+        </a>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item active" href="admindashboard.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-nav-item" href="studentlist.html">
+          <span class="material-symbols-outlined">group</span>
+          <span>Students</span>
+        </a>
+        <a class="admin-nav-item" href="batchlist.html">
+          <span class="material-symbols-outlined">layers</span>
+          <span>Batches</span>
+        </a>
+        <a class="admin-nav-item" href="attendance.html">
+          <span class="material-symbols-outlined">calendar_check</span>
+          <span>Attendance</span>
+        </a>
+        <a class="admin-nav-item" href="dewfeelist.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span>Fees</span>
+        </a>
+        <a class="admin-nav-item" href="exam.html">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span>Exams</span>
+        </a>
+        <a class="admin-nav-item" href="teacherlist.html">
+          <span class="material-symbols-outlined">badge</span>
+          <span>Teachers</span>
+        </a>
+        <a class="admin-nav-item" href="notice.html">
+          <span class="material-symbols-outlined">notifications</span>
+          <span>Notices</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+        <a class="admin-nav-item" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    <div class="admin-mobile-overlay" id="adminMobileOverlay" aria-hidden="true"></div>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="admin-mobile-menu-btn" type="button" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2>Dashboard</h2>
+        </div>
+        <div class="admin-header-right">
+          <button class="admin-notification-btn">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="admin-notification-dot"></span>
+          </button>
+          <div class="admin-header-divider"></div>
+          <div class="admin-user">
+            <div class="admin-user-info">
+              <p class="admin-user-name">Alex Johnson</p>
+              <p class="admin-user-role">Super Admin</p>
+            </div>
+            <div class="admin-avatar">
+              <img src="mentor_6854607.png" alt="Admin user profile picture"/>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- Summary Stats -->
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <div class="admin-stat-header">
+              <div class="admin-stat-icon primary">
+                <span class="material-symbols-outlined">person_add</span>
+              </div>
+              <span class="admin-stat-badge green">+12%</span>
+            </div>
+            <p class="admin-stat-label">Total Students</p>
+            <h3 class="admin-stat-value" id="statTotalStudents">—</h3>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-header">
+              <div class="admin-stat-icon purple">
+                <span class="material-symbols-outlined">school</span>
+              </div>
+              <span class="admin-stat-badge slate">Active</span>
+            </div>
+            <p class="admin-stat-label">Active Batches</p>
+            <h3 class="admin-stat-value" id="statActiveBatches">—</h3>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-header">
+              <div class="admin-stat-icon amber">
+                <span class="material-symbols-outlined">how_to_reg</span>
+              </div>
+              <span class="admin-stat-badge green">Live</span>
+            </div>
+            <p class="admin-stat-label">Today's Attendance</p>
+            <h3 class="admin-stat-value" id="statTodayAttendance">—</h3>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-header">
+              <div class="admin-stat-icon red">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+              </div>
+              <span class="admin-stat-badge red">Pending</span>
+            </div>
+            <p class="admin-stat-label">Fees Due</p>
+            <h3 class="admin-stat-value" id="statFeesDue">—</h3>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <section>
+          <h4 class="admin-section-title">Quick Actions</h4>
+          <div class="admin-actions-grid">
+            <a href="addStudent.html" class="admin-action-btn primary" style="text-decoration: none;">
+              <span class="material-symbols-outlined">person_add</span>
+              <span class="admin-action-label">Add Student</span>
+            </a>
+            <a href="attendance.html" class="admin-action-btn secondary" style="text-decoration: none; color: inherit;">
+              <span class="material-symbols-outlined">fact_check</span>
+              <span class="admin-action-label">Attendance</span>
+            </a>
+            <a href="fee.html" class="admin-action-btn secondary" style="text-decoration: none; color: inherit;">
+              <span class="material-symbols-outlined">add_card</span>
+              <span class="admin-action-label">Collect Fee</span>
+            </a>
+            <a href="addBatch.html" class="admin-action-btn secondary" style="text-decoration: none; color: inherit;">
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="admin-action-label">New Batch</span>
+            </a>
+            <a href="notice.html" class="admin-action-btn secondary" style="text-decoration: none; color: inherit;">
+              <span class="material-symbols-outlined">campaign</span>
+              <span class="admin-action-label">Post Notice</span>
+            </a>
+            <a href="exam.html" class="admin-action-btn secondary" style="text-decoration: none; color: inherit;">
+              <span class="material-symbols-outlined">history_edu</span>
+              <span class="admin-action-label">Exams</span>
+            </a>
+          </div>
+        </section>
+
+        <div class="admin-content-grid">
+          <!-- Recent Students Table -->
+          <div class="admin-table-card">
+            <div class="admin-table-header">
+              <h4>Recently Enrolled Students</h4>
+              <a class="admin-table-link" href="studentlist.html">View All</a>
+            </div>
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Batch</th>
+                    <th>Date Joined</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentStudentsBody">
+                  <tr><td colspan="4" style="text-align:center;padding:1.5rem;color:var(--slate-400)">Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Upcoming Exams Card -->
+          <div class="admin-exams-card">
+            <div class="admin-exams-header">
+              <h4>Upcoming Exams</h4>
+            </div>
+            <div class="admin-exams-list" id="upcomingExamsList">
+              <p style="color:var(--slate-400);font-size:0.875rem;">Loading upcoming exams…</p>
+            </div>
+            <div class="admin-exams-footer">
+              <a href="exam.html" style="text-decoration:none;">
+                <button type="button">View Exam Schedule</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="add-student-footer">
+        © 2026 EduManage System. All rights reserved. <br>Developed by Golam Azizul Hakim
+      </footer>
+    </main>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

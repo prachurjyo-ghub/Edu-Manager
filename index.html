@@ -24,7 +24,7 @@
           <p class="login-brand-text">The ultimate management system for teachers, students, and administrators to track progress and achieve excellence.</p>
         </div>
         <div class="login-brand-illustration">
-          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkE3vHsPdmPPXYXunEtCQdgncx9MxrvY6SADKZsmFJU2MMSYF-K9UqzBZ1Ge-ixk_3NnIGLCdzgWWb-sDVZZznreeKEcTbQhrHwYQpvxyW1eLD132k4BsGvffc7cH-04JnL8tfM_gvdOs0AXQ56uYUgWm_-hAi1kk0O3E1PEnK5n0CT5atMg8RmmJUJGoU-aLRz57o_pZJRkkQRPZoSJOYmsgXE4ujmwDjWs2CRKVhzNSAO_4wTHIEQimE2zZIq0OdccMcnCScbfI" alt="Professional coaching and collaborative educational environment illustration"/>
+          <img src="mentor_6854607.png" alt="Professional coaching and collaborative educational environment illustration"/>
         </div>
       </div>
       <div class="login-brand-footer">
@@ -47,7 +47,7 @@
           <p class="login-form-subtitle">Please enter your details to access your account</p>
         </div>
         <form class="login-form" action="admindashboard.html" method="post">
-          <!-- Role Selector -->
+          <!-- Role Selector: selecting Student redirects to student login page -->
           <div class="login-role-selector">
             <label>Select your role</label>
             <div class="login-role-tabs">
@@ -87,6 +87,8 @@
               </button>
             </div>
           </div>
+          <!-- Error message -->
+          <p id="loginError" style="display:none;background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;border-radius:0.5rem;padding:0.75rem 1rem;font-size:0.875rem;margin-bottom:0.5rem;"></p>
           <!-- Sign In Button -->
           <button class="login-btn-submit" type="submit">Sign In</button>
           <!-- Divider -->
@@ -108,12 +110,28 @@
           </button>
         </form>
         <p class="login-footer">
-          Don't have an account?
-          <a href="#">Contact Administrator</a>
+          Student? <a href="studentLogin.html">Log in to your portal</a>
         </p>
       </div>
     </div>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
   <script src="app.js"></script>
+  <script>
+    (function () {
+      var roles = document.querySelectorAll('input[name="role"]');
+      roles.forEach(function (r) {
+        r.addEventListener('change', function () {
+          if (this.value === 'student') {
+            window.location.href = 'studentLogin.html';
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
