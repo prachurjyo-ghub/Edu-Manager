@@ -5,6 +5,9 @@ import "./globals.css";
 export const metadata = {
   title: "EduManage Student",
   description: "Student portal for EduManage coaching center.",
+  icons: {
+    icon: "/student-favicon.png",
+  },
 };
 
 export default function RootLayout({ children }) {

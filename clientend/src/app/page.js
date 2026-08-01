@@ -130,7 +130,10 @@ export default function StudentLoginPage() {
 
         <p className="mt-5 text-center text-sm text-slate-500">
           Staff member?{" "}
-          <Link href="http://localhost:3000" className="font-semibold text-teal-700 hover:underline">
+          <Link
+            href={process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:3000"}
+            className="font-semibold text-teal-700 hover:underline"
+          >
             Admin / Teacher login
           </Link>
         </p>
